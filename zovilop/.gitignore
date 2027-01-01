@@ -1,0 +1,17 @@
+# Dependencias
+node_modules/
+
+# Artefactos de compilación
+dist/
+.angular/
+
+# Las capturas de `herramientas/capturas.mjs`: pesan decenas de megas por tanda
+# y solo sirven para compararlas con otra.
+capturas/
+
+# `package-lock.json` sí se versiona: sin él, la integración continua instalaría
+# lo que npm resolviera ese día.
+
+# Sistema
+.DS_Store
+*.log

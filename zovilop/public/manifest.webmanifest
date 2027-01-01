@@ -1,0 +1,15 @@
+{
+  "name": "Zovilop: DEMO de Polivoz — Diálogo democratizador",
+  "short_name": "Zovilop",
+  "description": "En tu organización, cada cual puede firmar una contribución y votar las de los demás, de dos en dos; el consenso sale de esos votos, auditables uno a uno.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6f0",
+  "theme_color": "#f8f6f0",
+  "icons": [
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

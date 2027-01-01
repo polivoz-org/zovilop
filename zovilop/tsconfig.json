@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "module": "ESNext",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "skipLibCheck": true,
+    // Código de navegador: sin los tipos de Node, que dejarían compilar un
+    // `process` o un `Buffer` que el navegador no tiene. La lista vacía es el
+    // valor por defecto desde TypeScript 6; se escribe para que conste.
+    "types": [],
+    "moduleResolution": "bundler",
+    // Los módulos puros importan con su extensión (`./reglas.ts`), como pide
+    // Node, que los carga en las comprobaciones y las herramientas
+    // (`tsconfig.puros.json`). La compilación los lee igual.
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force"
+  },
+  "files": [
+    "./main.ts"
+  ],
+  // Con `strictTemplates`, el compilador de plantillas comprueba los tipos de
+  // las entradas y emite los diagnósticos extendidos (como NG8011, un nodo que
+  // no llega a su ranura), que `compila.mjs` rechaza. Quedan como
+  // avisos y no como errores para que cada regla tenga un solo control.
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  }
+}

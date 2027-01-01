@@ -1,0 +1,48 @@
+# La ficha para citar la DEMO, que GitHub ofrece en «Cite this repository».
+# `compila` exige que su resumen sea el epígrafe y la descripción de la
+# página (`zovilop/index.html`), que dé las direcciones de
+# `zovilop/src/components/ui/direcciones.ts` (el código; en `url`, la DEMO
+# publicada, y en el mensaje, el diseño) y que su versión y su fecha sean las de
+# la única entrada de `CHANGELOG.md`, la de la entrega.
+cff-version: 1.2.0
+message: >-
+  Si citas esta DEMO, cita también el diseño del que parte, «Polivoz: diseño
+  para un diálogo democratizador mediante comparación por pares», por su DOI:
+  https://doi.org/10.5281/zenodo.18703650. Su ficha en Zenodo da la autoría y
+  la forma de citarlo.
+type: software
+title: "Zovilop: DEMO de Polivoz"
+abstract: >-
+  Diálogo democratizador. En tu organización, cada cual puede firmar una
+  contribución y votar las de los demás, de dos en dos; el consenso sale de
+  esos votos, auditables uno a uno.
+authors:
+  - family-names: Turon Crosa
+    given-names: Isaac
+version: "2027-01-01"
+date-released: "2027-01-01"
+repository-code: "https://github.com/polivoz-org/zovilop"
+url: "https://polivoz.org/"
+license: 0BSD
+# El diseño, también como referencia, para las herramientas que leen la ficha.
+references:
+  - type: generic
+    title: >-
+      Polivoz: diseño para un diálogo democratizador mediante comparación por
+      pares
+    authors:
+      - family-names: Turon Crosa
+        given-names: Isaac
+    year: 2026
+    doi: 10.5281/zenodo.18703650
+keywords:
+  - civic-tech
+  - collective-intelligence
+  - decentralization
+  - democratization
+  - freedom-of-information
+  - freedom-of-speech
+  - governance
+  - pairwise-comparison
+  - research
+  - spanish

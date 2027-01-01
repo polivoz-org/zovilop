@@ -1,0 +1,385 @@
+# Las comprobaciones en GitHub. Qué ejecuta cada trabajo y cuándo se explica en
+# «En GitHub», de `zovilop/pruebas/README.md`; aquí cada trabajo y cada paso
+# comentan solo lo suyo.
+name: Comprobaciones
+
+on:
+  # Una rama sin PR no se comprueba sola: con los dos eventos, `compilar`
+  # se ejecutaría dos veces en cada subida (el grupo de concurrencia los
+  # distingue). Se comprueba con `npm run rapidas` o a mano desde Actions.
+  pull_request:
+  push:
+    branches: [main]
+  # Los lunes a las 5:17 (UTC) se ejecuta lo que no abre navegador. Aunque el
+  # código no cambie, la auditoría puede traer avisos nuevos, y `versiones`,
+  # otra versión de Node.
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: 'Comprobaciones sueltas, separadas por espacios. Vacío = todas.'
+        required: false
+        default: ''
+
+# Solo lectura: ningún paso escribe en GitHub.
+permissions:
+  contents: read
+
+# En un PR, una subida nueva cancela la ejecución en curso, que comprueba
+# código ya superado. En `main`, cada subida tiene su grupo (el de su commit) y
+# pasa la batería entera, para saber cuál introdujo un fallo. El evento va en el
+# grupo para que la ejecución semanal no cancele la de una subida; y lo pedido a
+# mano, para que una comprobación suelta no cancele la batería entera.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || inputs.solo }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
+# El proyecto está en `zovilop/`, no en la raíz.
+defaults:
+  run:
+    working-directory: zovilop
+
+jobs:
+  compilar:
+    name: Tipos, compilación y núcleo
+    # La imagen se fija por versión, no con `ubuntu-latest`: otra imagen trae
+    # otras tipografías, y las comprobaciones que miden píxeles podrían cambiar.
+    # Subir de versión va en su propio PR.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    # Los pasos que repiten otros trabajos se escriben una vez: aquí, con su
+    # ancla (`&nombre`); allí, con su alias (`*nombre`).
+    steps:
+      # Sin guardar el token en `.git/config`: ningún paso lo necesita, y así no
+      # lo ven las dependencias ni las comprobaciones.
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # El verificador se descarga suelto y usa el Node de quien audita. Su
+      # unitaria lo prueba también con el más antiguo que admite, el que dice
+      # su cabecera (`NODE_MINIMO`), por la ruta que deja el paso siguiente. Se
+      # instala antes que el de `.nvmrc`, que queda delante para todo lo demás.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '16.9.0'
+
+      - name: El Node más antiguo del verificador, aparte
+        run: echo "ZOVILOP_NODE_DEL_VERIFICADOR=$(command -v node)" >> "$GITHUB_ENV"
+
+      # La versión de referencia, la de `.nvmrc`. La última de cada mayor que
+      # admite `engines` se prueba en `versiones`.
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: zovilop/.nvmrc
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+
+      # Sin los guiones de instalación: ninguno hace falta, y así una dependencia
+      # comprometida no ejecuta nada al instalarse.
+      - &instalar
+        id: instalar
+        run: npm ci --ignore-scripts
+
+      # Si la instalación fue bien, cada paso que comprueba algo se ejecuta
+      # aunque haya fallado otro: con la condición por defecto (`success()`),
+      # el primer fallo ocultaría los resultados siguientes. El trabajo queda en
+      # rojo si falla cualquiera; `compila` exige esta condición en todos.
+      #
+      # Las unitarias llevan su plazo: si una se colgara, GitHub cancelaría el
+      # trabajo a los quince minutos, sin ejecutar lo que sigue. Así falla solo
+      # este paso.
+      - &unitarias
+        name: Las unitarias
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        timeout-minutes: 8
+        run: npm run unitarias
+
+      - &tipos
+        name: Los tipos
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: npm run tipos
+
+      # Las elige `ejecutar.mjs`, así que una nueva entra sola. Las lanza todas
+      # aunque falle una, y deja la salida de las que suspenden en
+      # `ZOVILOP_REGISTROS`, que muestra el paso siguiente. A cada una le bastan
+      # cinco minutos: la media hora de fábrica llegaría después de que GitHub
+      # cancelara el trabajo, y nadie diría cuál se colgó.
+      - &sin-navegador
+        id: sin-navegador
+        name: Las comprobaciones sin navegador
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        env:
+          ZOVILOP_PLAZO: '300'
+          ZOVILOP_REGISTROS: ${{ runner.temp }}/registros
+        run: node pruebas/ejecutar.mjs --sin-navegador
+
+      - &lo-que-dijeron
+        name: Lo que dijeron las que fallaron
+        if: ${{ failure() && steps.sin-navegador.outcome == 'failure' }}
+        run: cat "$RUNNER_TEMP"/registros/*.log
+
+      # La fila de mil contribuciones de `diseno` (`ZOVILOP_MIL=1`), solo al
+      # avanzar `main` y a mano. Vuelve a ejecutar también la de diez.
+      - name: El algoritmo, también con mil contribuciones
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+        env:
+          ZOVILOP_MIL: '1'
+        run: node pruebas/diseno.mjs
+
+  # Las comprobaciones dependen de cómo borra Node los tipos y de sus datos de
+  # zonas horarias. `compilar` prueba la de `.nvmrc`, y este trabajo, la última
+  # de cada mayor que admite `engines` (`compila` exige que estén todas). Ningún
+  # trabajo depende de este: un fallo propio de otra versión pone la ejecución
+  # en rojo sin frenar los de navegador, que usan la de `.nvmrc`.
+  versiones:
+    name: Con Node ${{ matrix.node }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24', '26']
+    # Los pasos comunes de `compilar`, con la versión de Node de la matriz.
+    steps:
+      - *checkout
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          # Sin esto, la acción se queda con la que trae la imagen, que va a
+          # veces por detrás de la última.
+          check-latest: true
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+
+      - *instalar
+      - *unitarias
+      - *tipos
+      - *sin-navegador
+      - *lo-que-dijeron
+
+  # La auditoría puede fallar sin cambios en el código, el día que se publica
+  # un aviso. Por eso ningún trabajo depende de ella: dentro de `compilar`, un
+  # aviso sin versión corregida detendría los de navegador.
+  #
+  # `npm audit` lee `package-lock.json`, sin instalar nada.
+  auditoria:
+    name: Auditoría de dependencias
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - *checkout
+
+      - id: node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: zovilop/.nvmrc
+
+      # Cada auditoría se ejecuta aunque haya fallado la anterior.
+      #
+      # Lo que llega al navegador (`--omit=dev`), con cualquier aviso: el de una
+      # biblioteca que deja colar código en la página puede salir como moderado,
+      # y aquí importa igual.
+      - name: Ningún aviso de seguridad en lo que se descarga
+        if: ${{ !cancelled() && steps.node.outcome == 'success' }}
+        run: npm audit --omit=dev
+
+      # Los avisos críticos, en todas las dependencias: las herramientas de
+      # compilación escriben lo que se sirve y se ejecutan en cada máquina de
+      # desarrollo.
+      - name: Ningún aviso crítico, tampoco en las herramientas de desarrollo
+        if: ${{ !cancelled() && steps.node.outcome == 'success' }}
+        run: npm audit --audit-level=critical
+
+      # Los demás avisos de las dependencias de desarrollo son informativos.
+      - name: Los avisos de las herramientas de desarrollo, sin parar nada
+        if: ${{ !cancelled() && steps.node.outcome == 'success' }}
+        continue-on-error: true
+        run: npm audit --audit-level=high
+
+  navegador:
+    name: Comprobaciones con navegador
+    needs: compilar
+    # `schedule` también lleva refs/heads/main: por eso se exige el evento push.
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    # El motor de Playwright. Lo leen también los pasos que repite
+    # `otros-motores`.
+    env:
+      MOTOR: chromium
+    steps:
+      # Con la historia completa, para que «Las comprobaciones» calcule qué
+      # cambia el PR respecto a su base: `git diff` la lee del disco, sin el
+      # token.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - *node
+      - *instalar
+
+      # El navegador que espera esta versión de Playwright, de la caché si ya se
+      # descargó. La clave lleva la distribución porque cada versión de Ubuntu
+      # tiene su WebKit (y a veces su Firefox): sin ella, al subir la imagen se
+      # restaurarían los binarios de la anterior. Las bibliotecas del sistema no
+      # van en la caché; se instalan siempre.
+      - &playwright
+        id: playwright
+        run: |
+          echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+          echo "sistema=$(. /etc/os-release && echo "$ID-$VERSION_ID")" >> "$GITHUB_OUTPUT"
+
+      - &navegadores
+        id: navegadores
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ steps.playwright.outputs.sistema }}-${{ env.MOTOR }}-${{ steps.playwright.outputs.version }}
+
+      - &el-navegador
+        name: El navegador
+        env:
+          EN_CACHE: ${{ steps.navegadores.outputs.cache-hit }}
+        run: |
+          if [ "$EN_CACHE" = "true" ]; then npx playwright install-deps "$MOTOR"
+          else npx playwright install --with-deps "$MOTOR"; fi
+
+      # Sigue sirviendo durante los pasos siguientes; su salida va al registro.
+      - &servir
+        id: servir
+        name: Servir la aplicación, y esperar a que responda
+        run: node herramientas/servir.mjs "$RUNNER_TEMP/servidor.log"
+
+      # `SOLO`, `EVENTO` y `BASE` llegan por el entorno: una expresión de
+      # plantilla dentro de `run:` se pega como texto y permitiría inyectar
+      # órdenes.
+      #
+      # Qué se ejecuta en un PR lo decide `herramientas/seleccion.mjs` según los
+      # ficheros que cambia. La lista se toma en una asignación para que, con
+      # `bash -e`, el paso se detenga si git no puede decir qué cambia el PR.
+      #
+      # La lista se parte en palabras con `read -ra`, sin expandir comodines:
+      # un «*» escrito en «solo» no se vuelve los ficheros de `zovilop/`.
+      #
+      # `--con-navegador` omite las que no abren navegador, que ya ha pasado
+      # `compilar`. La salida de las que suspenden queda en `ZOVILOP_REGISTROS`,
+      # que guarda el último paso.
+      - name: Las comprobaciones
+        env:
+          SOLO: ${{ inputs.solo }}
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+          ZOVILOP_REGISTROS: ${{ runner.temp }}/registros
+        run: |
+          if [ -n "$SOLO" ]; then
+            LISTA="$SOLO"
+            echo "A petición: $LISTA"
+          elif [ "$EVENTO" = "push" ]; then
+            LISTA=""
+            echo "«main» ha avanzado: todas las que abren navegador; las demás ya han pasado en «compilar»."
+            echo "Las que dependen de la máquina pueden dar aquí otro resultado; las nombra «zovilop/pruebas/README.md» («En GitHub»)."
+          elif [ "$EVENTO" = "pull_request" ]; then
+            LISTA=$(node herramientas/seleccion.mjs --desde "origin/$BASE")
+          else
+            LISTA=""
+            echo "A mano y sin lista: todas."
+          fi
+          read -ra NOMBRES <<< "$LISTA"
+          npm run pruebas -- --con-navegador "${NOMBRES[@]}"
+
+      # Una tanda corta de capturas, al avanzar `main` y en los PR que tocan
+      # algo que se ve en ellas (lo decide `herramientas/seleccion.mjs`). No
+      # afirma nada, pero falla si un escenario no se deja capturar (porque
+      # pulsa un botón renombrado, por ejemplo). Se ejecuta aunque hayan fallado
+      # las comprobaciones.
+      - id: capturas
+        name: Las capturas, en corto
+        if: ${{ !cancelled() && steps.servir.outcome == 'success' && github.event_name != 'workflow_dispatch' }}
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENTO" = "pull_request" ]; then
+            CAPTURAS=$(node herramientas/seleccion.mjs --desde "origin/$BASE" --capturas)
+            if [ "$CAPTURAS" != "si" ]; then
+              echo "El PR no toca nada que se vea en las capturas: sin capturas."
+              exit 0
+            fi
+          fi
+          node herramientas/capturas.mjs --temas claro --anchos 390 --salida capturas/ci
+
+      - name: Guardar las capturas
+        if: ${{ !cancelled() && steps.capturas.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: capturas
+          path: zovilop/capturas/ci/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # A menudo el motivo de un fallo está en la salida del servidor.
+      - &lo-que-dijo-el-servidor
+        name: Lo que dijo el servidor
+        if: ${{ failure() && steps.servir.outcome != 'skipped' }}
+        run: cat "$RUNNER_TEMP/servidor.log"
+
+      # El resumen de la batería da cuatro renglones por comprobación; aquí va
+      # la salida completa de las que suspendieron. El nombre lleva el motor
+      # para que no choquen los dos de `otros-motores`.
+      - &guardar-las-fallidas
+        name: Guardar la salida de las que fallaron
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: comprobaciones-fallidas-${{ env.MOTOR }}
+          path: |
+            ${{ runner.temp }}/registros/
+            ${{ runner.temp }}/servidor.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # La DEMO también promete Firefox y Safari. Al avanzar `main`, y a mano si no
+  # se piden comprobaciones sueltas, unos pocos recorridos que no usan CDP (solo
+  # lo tiene Chromium) se ejecutan con el Firefox y el WebKit de Playwright. Es
+  # informativo: su fallo se ve, pero no pone la ejecución en rojo.
+  otros-motores:
+    name: Otros motores (${{ matrix.motor }})
+    needs: compilar
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && !inputs.solo)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        motor: [firefox, webkit]
+    env:
+      MOTOR: ${{ matrix.motor }}
+    # Lo de `navegador`, con el motor de la matriz.
+    steps:
+      - *checkout
+      - *node
+      - *instalar
+      - *playwright
+      - *navegadores
+      - *el-navegador
+      - *servir
+
+      # El vigía necesita CDP, así que aquí una pestaña colgada solo la detiene
+      # el plazo de cada comprobación. El de fábrica, media hora, llegaría
+      # después de que GitHub cancelara el trabajo; diez minutos bastan.
+      - name: Las comprobaciones
+        env:
+          ZOVILOP_MOTOR: ${{ matrix.motor }}
+          ZOVILOP_PLAZO: '600'
+          ZOVILOP_REGISTROS: ${{ runner.temp }}/registros
+        run: npm run pruebas -- barrido acceso eleccion firma
+
+      - *lo-que-dijo-el-servidor
+      - *guardar-las-fallidas

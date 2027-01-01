@@ -1,0 +1,15 @@
+# Las cabeceras de cada ruta, para Cloudflare y para `herramientas/estatico.mjs`:
+# ninguna otra página enmarca la DEMO, algo que un `<meta>` no puede pedir, y lo
+# que lleva su huella en el nombre se guarda, porque nunca cambia.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+/main-*
+  Cache-Control: public, max-age=31536000, immutable
+/chunk-*
+  Cache-Control: public, max-age=31536000, immutable
+/styles-*
+  Cache-Control: public, max-age=31536000, immutable
+/media/*
+  Cache-Control: public, max-age=31536000, immutable

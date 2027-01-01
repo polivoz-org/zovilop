@@ -1,0 +1,3434 @@
+/* Hoja de estilo de Zovilop.
+ *
+ * Tailwind se compila con la aplicación y no se carga de cdn.tailwindcss.com:
+ * las redes de una organización suelen restringirlo y, sin él, la barra de
+ * confirmación mide cero y no se puede votar ni firmar. Busca las clases solo
+ * donde se le dice (`source(none)`, y los `@source` de más abajo). */
+@import "tailwindcss" source(none);
+
+/* Las tipografías se sirven con la aplicación: desde Google Fonts, cada visita
+ * cedería a un tercero la IP de quien la abre (LG München I, 3 O 17493/20), y
+ * sin red no llegarían.
+ *
+ * Son los ficheros de Fontsource, que empaqueta los de Google (los de Inter e
+ * IBM Plex Mono, comprobados por SHA-256), declarados como allí:
+ *
+ *   - Inter: variable del 300 al 600. `font-bold` se pinta en 600; abrir el
+ *     700 engordaría los botones y rótulos ya medidos.
+ *   - Newsreader, la letra de los títulos, de la contribución que se escribe o
+ *     se juzga y de la firma: tres fuentes estáticas, la redonda a 400 y a 600
+ *     y la cursiva a 400. Pesan 71 kB entre las tres; la variable pasa de 270
+ *     y, con su eje óptico, ninguna letra de respaldo ocuparía lo mismo a todos
+ *     los tamaños.
+ *
+ *     Es una letra de periódico, de ojo pequeño, y se ajusta a Inter de dos
+ *     maneras. Se declara un 15 % mayor (`size-adjust`): la mayúscula queda
+ *     un 6 % por encima de la de Inter y la minúscula, un 10 % por debajo. Y
+ *     comparte su línea de base (`ascent-override` y `descent-override`,
+ *     sobre la letra ya escalada): un nombre en cursiva dentro de un renglón
+ *     de Inter no lo ensancha ni lo mueve.
+ *   - IBM Plex Mono, la letra del sello: 400 y 600, estáticas. Solo la piden
+ *     las pantallas que enseñan un sello (`sello`, más abajo) o una tecla.
+ *
+ * Van troceadas con los `unicode-range` de Google, y solo los trozos latinos: el
+ * español cabe en el básico, y otro alfabeto (un nombre, o la página que traduce
+ * el navegador) sale en la letra del sistema. La SIL Open Font License debe
+ * acompañarlas: `angular.json` la copia a `licencias/` en cada compilación. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 115%; ascent-override: 84.24%; descent-override: 20.97%; line-gap-override: 0%;
+  src: url('@fontsource/newsreader/files/newsreader-latin-ext-400-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 115%; ascent-override: 84.24%; descent-override: 20.97%; line-gap-override: 0%;
+  src: url('@fontsource/newsreader/files/newsreader-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 115%; ascent-override: 84.24%; descent-override: 20.97%; line-gap-override: 0%;
+  src: url('@fontsource/newsreader/files/newsreader-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 115%; ascent-override: 84.24%; descent-override: 20.97%; line-gap-override: 0%;
+  src: url('@fontsource/newsreader/files/newsreader-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 115%; ascent-override: 84.24%; descent-override: 20.97%; line-gap-override: 0%;
+  src: url('@fontsource/newsreader/files/newsreader-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 115%; ascent-override: 84.24%; descent-override: 20.97%; line-gap-override: 0%;
+  src: url('@fontsource/newsreader/files/newsreader-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Respaldos a la medida de Inter y Newsreader. Con `swap` se pinta primero una
+ * letra del sistema, que no ocupa lo mismo (Georgia, un 9 % menos que
+ * Newsreader; Roboto, un 7 % menos que Inter). Al llegar la propia, los
+ * renglones se reparten de nuevo y la página salta.
+ *
+ * Cada uno es una letra del sistema (Arial o Roboto por Inter; Georgia, Noto
+ * Serif o DejaVu Serif por Newsreader) escalada para ocupar lo mismo en un
+ * texto largo en español (`size-adjust`), con la línea de base de la propia
+ * (`ascent-override` y `descent-override`, sobre la letra ya escalada). Uno por
+ * peso y estilo. Los de Newsreader van a 400 y a 600, su seminegra, que se
+ * suple con la negrita del sistema porque no hay otra. Las cifras se midieron
+ * en el navegador; las vigila `respaldo`.
+ *
+ * Si la máquina no tiene esa letra, la pila sigue con la siguiente. Van también
+ * sus equivalentes métricos (Arimo y Liberation Sans por Arial; Gelasio por
+ * Georgia). La cursiva de DejaVu, que no siempre se instala, se suple con su
+ * redonda, que mide lo mismo. */
+@font-face {
+  font-family: 'Inter en Arial'; font-style: normal; font-weight: 300 449;
+  src: local('Arial'), local('ArialMT'), local('Arimo Regular'), local('Arimo-Regular'), local('Liberation Sans'), local('LiberationSans');
+  size-adjust: 106.16%; ascent-override: 91.25%; descent-override: 22.72%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter en Arial'; font-style: normal; font-weight: 450 549;
+  src: local('Arial'), local('ArialMT'), local('Arimo Regular'), local('Arimo-Regular'), local('Liberation Sans'), local('LiberationSans');
+  size-adjust: 107.05%; ascent-override: 90.50%; descent-override: 22.53%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter en Arial'; font-style: normal; font-weight: 550 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Arimo Bold'), local('Arimo-Bold'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
+  size-adjust: 100.72%; ascent-override: 96.18%; descent-override: 23.95%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter en Roboto'; font-style: normal; font-weight: 300 449;
+  src: local('Roboto'), local('Roboto Regular'), local('Roboto-Regular');
+  size-adjust: 107.33%; ascent-override: 90.26%; descent-override: 22.47%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter en Roboto'; font-style: normal; font-weight: 450 549;
+  src: local('Roboto'), local('Roboto Regular'), local('Roboto-Regular');
+  size-adjust: 108.22%; ascent-override: 89.52%; descent-override: 22.29%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter en Roboto'; font-style: normal; font-weight: 550 700;
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 107.58%; ascent-override: 90.05%; descent-override: 22.42%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader en Georgia'; font-style: normal; font-weight: 400;
+  src: local('Georgia'), local('Gelasio Regular'), local('Gelasio-Regular');
+  size-adjust: 109.30%; ascent-override: 88.63%; descent-override: 22.07%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader en Georgia'; font-style: normal; font-weight: 600;
+  src: local('Georgia Bold'), local('Georgia-Bold'), local('Gelasio Bold'), local('Gelasio-Bold');
+  size-adjust: 98.30%; ascent-override: 98.55%; descent-override: 24.54%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader en Georgia'; font-style: italic; font-weight: 400;
+  src: local('Georgia Italic'), local('Georgia-Italic'), local('Gelasio Italic'), local('Gelasio-Italic');
+  size-adjust: 101.00%; ascent-override: 95.92%; descent-override: 23.88%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader en Noto Serif'; font-style: normal; font-weight: 400;
+  src: local('Noto Serif'), local('Noto Serif Regular'), local('NotoSerif-Regular');
+  size-adjust: 101.05%; ascent-override: 95.87%; descent-override: 23.87%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader en Noto Serif'; font-style: normal; font-weight: 600;
+  src: local('Noto Serif Bold'), local('NotoSerif-Bold');
+  size-adjust: 99.58%; ascent-override: 97.28%; descent-override: 24.22%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader en Noto Serif'; font-style: italic; font-weight: 400;
+  src: local('Noto Serif Italic'), local('NotoSerif-Italic');
+  size-adjust: 97.90%; ascent-override: 98.95%; descent-override: 24.64%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader en DejaVu'; font-style: normal; font-weight: 400;
+  src: local('DejaVu Serif'), local('DejaVuSerif');
+  size-adjust: 93.63%; ascent-override: 103.47%; descent-override: 25.76%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader en DejaVu'; font-style: normal; font-weight: 600;
+  src: local('DejaVu Serif Bold'), local('DejaVuSerif-Bold');
+  size-adjust: 88.96%; ascent-override: 108.90%; descent-override: 27.11%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader en DejaVu'; font-style: italic; font-weight: 400;
+  src: local('DejaVu Serif Italic'), local('DejaVuSerif-Italic'), local('DejaVu Serif'), local('DejaVuSerif');
+  size-adjust: 88.47%; ascent-override: 109.50%; descent-override: 27.26%; line-gap-override: 0%;
+}
+/* Y los respaldos de la letra del sello. Casi todas las monoespaciadas avanzan
+ * lo mismo (0,6 de su letra), y con ellas la huella se parte igual; cambia
+ * dónde ponen la línea de base. Van Liberation Mono (o Cousine, su gemela) y
+ * DejaVu Sans Mono (o Menlo, que sale de ella), escaladas a lo que avanza Plex
+ * y con su línea de base. Consolas avanza menos y queda por medir. */
+@font-face {
+  font-family: 'IBM Plex Mono en Liberation'; font-style: normal; font-weight: 400;
+  src: local('Liberation Mono'), local('LiberationMono'), local('Cousine'), local('Cousine Regular'), local('Cousine-Regular');
+  size-adjust: 99.98%; ascent-override: 102.53%; descent-override: 27.52%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IBM Plex Mono en Liberation'; font-style: normal; font-weight: 600;
+  src: local('Liberation Mono Bold'), local('LiberationMono-Bold'), local('Cousine Bold'), local('Cousine-Bold');
+  size-adjust: 99.98%; ascent-override: 102.53%; descent-override: 27.52%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IBM Plex Mono en DejaVu'; font-style: normal; font-weight: 400;
+  src: local('DejaVu Sans Mono'), local('DejaVuSansMono'), local('Menlo Regular'), local('Menlo-Regular');
+  size-adjust: 99.66%; ascent-override: 102.88%; descent-override: 27.62%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IBM Plex Mono en DejaVu'; font-style: normal; font-weight: 600;
+  src: local('DejaVu Sans Mono Bold'), local('DejaVuSansMono-Bold'), local('Menlo Bold'), local('Menlo-Bold');
+  size-adjust: 99.66%; ascent-override: 102.88%; descent-override: 27.62%; line-gap-override: 0%;
+}
+
+/* La letra propia va en el tema: `font-sans` lee el tema, no el cuerpo, y
+ * su pila de fábrica empieza por las del sistema. Así la utilidad, el `html`
+ * de Tailwind y el cuerpo leen la misma pila. Detrás, los respaldos a la medida
+ * y los genéricos. La monoespaciada la piden `sello` y, por el reglaje de
+ * Tailwind, `<code>` y `<kbd>`.
+ *
+ * Los respaldos son para cuando las fuentes no llegan o no se pueden cargar
+ * (el modo de aislamiento del iPhone no las admite). DejaVu Serif va antes que
+ * los nombres de Windows porque en Linux fontconfig cambia Times New Roman por
+ * Liberation Serif, un 16 % más estrecha: «Manual del Participante» a 16 px
+ * mide 198 px en la seminegra de Newsreader, 217 en la negrita de DejaVu Serif
+ * y 166 en la de Liberation Serif. Un respaldo estrecho ocultaría en las
+ * medidas un rótulo que no cabe; DejaVu mide de más. En Windows y Mac manda
+ * Georgia. */
+@theme {
+  --font-sans: 'Inter', 'Inter en Arial', 'Inter en Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader', 'Newsreader en Georgia', 'Newsreader en Noto Serif', 'Newsreader en DejaVu', 'DejaVu Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Mono en Liberation', 'IBM Plex Mono en DejaVu', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+/* Pantalla baja (menos de 30rem de alto): teléfono tumbado, página ampliada o,
+ * con la letra muy grande, un teléfono de pie. Para no comerse la vista, la
+ * barra se va con la página y la navegación de abajo encoge. En rem, para que
+ * crezca con la letra. */
+@custom-variant baja (@media (height < 30rem));
+
+/* `dedo`: la pantalla que se toca, sin ratón (`pointer: coarse`): el teléfono
+ * y la tableta. Ahí todo lo que se pulsa mide 44 × 44 px como poco, el
+ * objetivo táctil de la aplicación (WCAG 2.5.5; el de 24 px es para el ratón):
+ *
+ *   · lo que tiene caja crece a la vista (el botón de 36, el filtro, la
+ *     pestaña, el campo, los mandos de la DEMO);
+ *   · lo que se lee como texto (un enlace suelto, la nota «Por qué», la ficha
+ *     de un número, la marca) crece por fuera y sin verse (`diana`);
+ *   · las listas cuyos renglones van a menos de 44 px, como el índice, se
+ *     espacian.
+ *
+ * Lo que va dentro del texto corrido queda como está: crecería sobre los
+ * renglones de al lado (WCAG lo exime). Con el ratón, todo sigue a su medida.
+ * Lo vigila `dedo`. */
+@custom-variant dedo (@media (pointer: coarse));
+
+/* El objetivo táctil, 44 px: las plantillas lo piden como medida
+ * (`dedo:min-h-diana`, `dedo:w-diana`…) y la hoja lo lee con `var()`. */
+@theme {
+  --spacing-diana: 2.75rem;
+}
+
+/* `encima`: el ratón que pasa (solo donde hay ratón) o el dedo o la tecla que
+ * pulsa. El ratón va tras `(hover: hover)` porque en pantalla táctil lo último
+ * tocado queda en `:hover`. Lleva `:active` porque Tailwind apaga el destello
+ * del toque, y sin él un botón no responde hasta soltarlo. Lo llevan todas las
+ * piezas que se pulsan (`encima:`, `group-encima:`); el `:hover` a secas queda
+ * para lo que no se pulsa: la fila realzada, el carril del desplazamiento, el
+ * globo de una pista. Lo vigila `compila`. */
+@custom-variant encima {
+  @media (hover: hover) { &:hover { @slot; } }
+  &:active { @slot; }
+}
+
+/* El movimiento, en tres pasos: tres duraciones y una curva.
+ *
+ * Breve (120 ms), lo que responde al puntero, al dedo o a la tecla: un color,
+ * un fondo, un borde o una sombra que cambian, el globo de una pista, la
+ * flecha que se asoma y la pantalla que llega. Medio (200 ms), lo que gira o
+ * se desliza: la flecha de lo que se despliega (`giro`) y el interruptor.
+ * Largo (300 ms), lo que entra o cambia entero: lo desplegado, un menú, un
+ * aviso, una ventana, lo que crece (`crece`) y el cambio de tema.
+ *
+ * Una sola curva, la que arranca deprisa y frena al llegar: lo que responde
+ * lo hace en el acto, y lo que entra se posa. Es la que toma Tailwind por
+ * defecto (`transition-colors` y las demás), con la duración breve. Solo la
+ * raya de carga, que corre sin fin, va a su compás.
+ *
+ * El anillo del foco no lleva transición: llega entero y en su color en el
+ * mismo fotograma que el foco. Por eso las transiciones de color dejan fuera
+ * el contorno (abajo, `transition-colors`) y ninguna abarca `all`, que lo
+ * haría crecer desde cero.
+ *
+ * Con movimiento reducido no se mueve nada (al final de la hoja). Lo vigila
+ * `paso`. */
+@theme {
+  --paso-breve: 120ms;
+  --paso-medio: 200ms;
+  --paso-largo: 300ms;
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: var(--paso-breve);
+  --default-transition-timing-function: var(--curva);
+}
+
+/* La de Tailwind, sin el contorno, que es el anillo del foco. */
+@utility transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+}
+
+/* La flecha de lo que se despliega gira en el paso medio. */
+@utility giro {
+  transition: rotate var(--paso-medio) var(--curva);
+}
+
+/* Lo que crece (una barra de avance, una proporción, el tramo de una fase),
+ * en el paso largo: su largo y su color. */
+@utility crece {
+  transition: width var(--paso-largo) var(--curva), height var(--paso-largo) var(--curva), background-color var(--paso-largo) var(--curva);
+}
+
+/* Los colores de la interfaz, por papel y no por tono.
+ *
+ * Abajo, dos paletas: la de Tailwind, sin tonos inventados, y una propia, la
+ * arena, que se declara aquí mismo (el guardián de `compila` reconoce las
+ * dos). Encima, tokens que nombran un papel y se resuelven a un tono por tema.
+ * Cada token da sus utilidades (`bg-superficie`, `text-superficie`…), que lo
+ * leen con `var()`: el tema oscuro redefine el token bajo `.dark`, la clase del
+ * `<html>` que pone el guion de arranque de `index.html` y cambia el perfil
+ * (`preferencias.ts`). Ninguna clase lleva `dark:`, que seguiría al sistema y
+ * no al tema elegido. Lo vigila `compila`.
+ *
+ * Las plantillas solo nombran tokens. Una zona oscura en los dos temas (el
+ * cierre de la portada, el pie que le sigue, la DEMO del acceso) lleva
+ * `class="dark"` en su raíz.
+ *
+ * `static`: con `@theme` a secas, un token que ninguna utilidad cita no se
+ * emite, y el tema claro se quedaría sin él.
+ *
+ * El color dice estado (éxito, aviso, peligro, información, DEMO); el rol, la
+ * fase y la clase de número se dicen con nombre, icono, forma o posición.
+ *
+ * Los neutros son de dos materias, la página y lo que se escribe en ella, y
+ * cada una tiene su familia:
+ *
+ *   · la arena (`arena`, el tono de una hoja sin blanquear), para los fondos y
+ *     lo que se posa en ellos (bordes, selección, texto suave);
+ *   · la pizarra (`slate`, el negro azulado de la tinta), para el texto y el
+ *     primario.
+ *
+ * En el tema oscuro se invierten: la página es de tinta, y se escribe en ella
+ * con el tono de la hoja. Lo que va encima del primario o del acento lleva el
+ * tono de la superficie. Lo que oscurece (velo, escenario, sombra) es pizarra
+ * en los dos temas, salvo la sombra del oscuro, negra para que se vea sobre
+ * pizarra 950. Un neutro nuevo que acompaña es de los fondos; uno que se lee
+ * primero o que actúa, del texto. El resaltado de búsqueda, ámbar con su
+ * texto, queda fuera. Lo vigila `compila`, que no admite un neutro sin papel. */
+@theme static {
+  /* La arena: ocho tonos cálidos, del blanco de la hoja a un sepia oscuro,
+     con el matiz de una hoja sin blanquear (entre 60 y 90 grados) y muy poca
+     saturación, para que acompañe sin teñir. Es la única paleta propia. Sus
+     pasos siguen los de Tailwind: el 500 llega a 3:1 sobre los tres fondos
+     del claro (la frontera de un campo) y el 700, a 6,9:1 (el texto suave). */
+  --color-arena-50: oklch(99.2% 0.004 90);
+  --color-arena-100: oklch(97.2% 0.008 88);
+  --color-arena-200: oklch(94.5% 0.011 86);
+  --color-arena-300: oklch(89.5% 0.014 84);
+  --color-arena-400: oklch(80% 0.016 80);
+  --color-arena-500: oklch(60.5% 0.02 75);
+  --color-arena-700: oklch(43% 0.018 70);
+  --color-arena-800: oklch(33% 0.014 65);
+
+  /* Neutros. Toda pantalla se posa en el fondo (la puerta, en su escenario) y
+     lo que va encima, en la superficie, para que el lienzo no cambie entre
+     destinos. El fondo es la página, y la superficie, la hoja que se le pone
+     encima, un punto más blanca. Lo vigila `compila`. */
+  --color-fondo: var(--color-arena-100);
+  --color-superficie: var(--color-arena-50);
+  --color-superficie-hundida: var(--color-arena-200);
+  /* Un paso más: lo neutro que va sobre lo hundido (`--neutra`, más abajo). */
+  --color-superficie-honda: var(--color-arena-300);
+  --color-borde: var(--color-arena-300);
+  --color-borde-control: var(--color-arena-500);
+  --color-texto: var(--color-slate-900);
+  --color-texto-suave: var(--color-arena-700);
+
+  /* La acción principal, y lo que va encima de ella. El acento es el azul de
+     una firma a pluma: un tono más hondo que el de un enlace de fábrica. */
+  --color-primario: var(--color-slate-900);
+  --color-sobre-primario: var(--color-arena-50);
+  --color-acento: var(--color-blue-800);
+  --color-sobre-acento: var(--color-arena-50);
+
+  /* Los estados, cada uno con su texto, su fondo y su borde. */
+  --color-exito: var(--color-emerald-800);
+  --color-exito-fondo: var(--color-emerald-50);
+  --color-exito-borde: var(--color-emerald-200);
+  --color-aviso: var(--color-amber-800);
+  --color-aviso-fondo: var(--color-amber-50);
+  --color-aviso-borde: var(--color-amber-200);
+  --color-peligro: var(--color-red-700);
+  --color-peligro-fondo: var(--color-red-50);
+  --color-peligro-borde: var(--color-red-200);
+  --color-info: var(--color-blue-800);
+  --color-info-fondo: var(--color-blue-50);
+  --color-info-borde: var(--color-blue-200);
+
+  /* Lo que solo existe en la DEMO (el día que se mueve, la clave dictada,
+     reiniciar o guardar la sesión): el único violeta de la interfaz. */
+  --color-demo: var(--color-violet-700);
+  --color-demo-fondo: var(--color-violet-50);
+  --color-demo-borde: var(--color-violet-300);
+
+  /* El velo que apaga lo de detrás de una ventana modal. El opaco es el mismo
+     ya puesto sobre el fondo, para el hueco del carril, que queda fuera del
+     velo y toma el color del lienzo. Cada tema dice solo cuánto apaga
+     (`--opacidad-velo`), y los dos salen de ahí con el fondo del suyo. */
+  --opacidad-velo: 60%;
+  --color-velo: color-mix(in oklab, var(--color-slate-950) var(--opacidad-velo), transparent);
+  --color-velo-opaco: color-mix(in srgb, var(--color-slate-950) var(--opacidad-velo), var(--color-fondo));
+
+  /* El escenario de la puerta (acceso.component.ts), igual en los dos temas: el
+     fondo de la tinta, para que no se distinga del pie oscuro. No es zona
+     `.dark` porque la tarjeta de encima va en el tema elegido. */
+  --color-escenario: var(--color-slate-950);
+
+  /* El realce de fila (opaco: la columna clavada lo repite encima; un paso
+     más oscuro que la página, donde van los libros), lo que contesta a una
+     búsqueda (con su texto fijo, para no depender del fondo) y la selección. */
+  --color-realce: var(--color-arena-200);
+  --color-resaltado: var(--color-amber-100);
+  --color-sobre-resaltado: var(--color-slate-900);
+  --color-seleccion: var(--color-arena-300);
+
+  /* La sombra, sin tinte; en la tinta se oscurece para verse sobre el fondo. */
+  --color-sombra: color-mix(in oklab, var(--color-slate-950) 8%, transparent);
+  --color-sombra-amplia: color-mix(in oklab, var(--color-slate-950) 20%, transparent);
+
+  /* La forma, como el color: un nombre por decisión.
+
+     Se vacían las escalas de fábrica: `text-sm`, `rounded-lg`, `shadow-sm`…
+     no generan regla, y el detector de clases sin regla de `compila` señala
+     la que se cuele. Los valores a mano los vigila también `compila`.
+     `tracking-normal` vuelve porque la huella anula con él el espaciado del
+     epígrafe. */
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --tracking-normal: 0em;
+
+  /* La letra en doce niveles con su interlínea; los títulos llevan su peso
+     con el tamaño, sin `font-bold`. Inter a 400, 500 (`micro` y `font-medium`)
+     y 600; títulos en Newsreader a 600, su seminegra. `contribucion` crece
+     desde 768 px (abajo). */
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1rem;
+  --text-micro--font-weight: 500;
+  --text-pequeno: 0.875rem;
+  --text-pequeno--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-entradilla: 1.125rem;
+  --text-entradilla--line-height: 1.75rem;
+  --text-contribucion: 1.125rem;
+  --text-contribucion--line-height: 1.5;
+  --text-titulo-4: 1.125rem;
+  --text-titulo-4--line-height: 1.5rem;
+  --text-titulo-4--font-weight: 600;
+  --text-titulo-3: 1.375rem;
+  --text-titulo-3--line-height: 1.75rem;
+  --text-titulo-3--font-weight: 600;
+  --text-titulo-2: 1.75rem;
+  --text-titulo-2--line-height: 2.25rem;
+  --text-titulo-2--font-weight: 600;
+  --text-titulo-1: 2.25rem;
+  --text-titulo-1--line-height: 2.75rem;
+  --text-titulo-1--font-weight: 600;
+  /* La de la portada crece con la pantalla, limitada por su columna
+     (contenedor): «Descubramos» mide 6,9 veces la letra, y 13cqi la deja
+     entera a 320 px con la letra muy grande y en la columna del escritorio. */
+  --text-portada: min(clamp(2.5rem, 6vw, 5rem), 13cqi);
+  --text-portada--line-height: 1.1;
+  --text-portada--font-weight: 600;
+  /* La de la fórmula del precio, limitada por su columna (contenedor): la
+     raíz, su término más largo, mide 9,67 veces la letra, y 9cqi la deja
+     entera a 320 px con la letra grande o muy grande, con holgura porque el
+     signo lo pone una letra del sistema. */
+  --text-formula: min(1.125rem, 9cqi);
+  --text-formula--line-height: 1.55;
+  /* La de la fracción de la puntuación (portada y metodología), también
+     limitada por su columna (contenedor), para que vaya en un renglón: «Pts =»
+     y el denominador miden 11,73 veces la letra (11,94 con la de respaldo de
+     DejaVu), más 2,25rem de aire junto al igual y a los lados de la raya. Con
+     12,05 cabe con cualquier tamaño de letra, y en el teléfono, con el de
+     fábrica, no encoge. La interlínea, la de un título pequeño (24 px por 18)
+     en proporción: fija, al encoger la letra alejaría los términos de la raya.
+     Desde 640 px, tamaño de título. */
+  --text-fraccion: min(1.125rem, calc((100cqi - 2.25rem) / 12.05));
+  --text-fraccion--line-height: calc(4 / 3);
+
+  /* Tres radios: el control, la tarjeta y el diálogo. Cortos: lo que se posa
+     en la página es una hoja, y una hoja apenas redondea sus esquinas. Con el
+     del control van también las etiquetas y lo que se elige: chapas, filtros,
+     pestañas y opciones.
+
+     Lo redondo (`rounded-full`) queda para las personas (el avatar, la ficha
+     de quien vota), para lo que se desliza con el dedo (el interruptor, la
+     barra que confirma) y para los puntos: los de una secuencia (las fases, los
+     pasos), el de lo que está en curso y la cuenta del buzón. */
+  --radius-control: 0.25rem;
+  --radius-tarjeta: 0.375rem;
+  --radius-dialogo: 0.625rem;
+
+  /* Dos alturas, solo para lo que no está en la página: la corta, para la bola
+     del interruptor, que se posa sobre su carril; la amplia, para lo que
+     flota: diálogos, menús, avisos, la hoja de la DEMO, la tarjeta del acceso
+     y la barra de guardar clavada. Lo que está en la página, también lo que se
+     pulsa entero o se elige, se dibuja con filetes y aire. */
+  --shadow-1: 0 1px 2px 0 var(--color-sombra), 0 1px 3px 0 var(--color-sombra);
+  --shadow-2: 0 4px 8px -4px var(--color-sombra), 0 16px 32px -8px var(--color-sombra-amplia);
+
+  /* Tres anchos: leer, formulario y armazón. El del armazón es también el de
+     cada pantalla, para que el título arranque donde la marca y no salte entre
+     destinos; lo que pide menos lo lleva dentro, a la izquierda.
+
+     El de leer va en `em` de lo que se lee (unos noventa caracteres por
+     renglón, también en letra pequeña), y no pasa de 42rem. */
+  --container-lectura: min(42rem, 42em);
+  --container-formulario: 40rem;
+  --container-armazon: 80rem;
+}
+
+/* El texto que se juzga o se firma: 18 px en el teléfono, para que el duelo
+ * quepa, y 24 desde 768. En pantalla baja sigue a 18, para que una tarjeta del
+ * duelo no ocupe la vista entera.
+ *
+ * En el duelo, la pareja larga (`data-largo`, votacion.component.ts) baja a
+ * 20 px, y la muy larga, a 18, para que la barra de votar, clavada, no tape el
+ * pie de las tarjetas. */
+@media (width >= 48rem) {
+  :root {
+    --text-contribucion: 1.5rem;
+    @variant baja { --text-contribucion: 1.125rem; }
+  }
+  [data-largo="largo"] {
+    --text-contribucion: 1.25rem;
+    @variant baja { --text-contribucion: 1.125rem; }
+  }
+  [data-largo="muy-largo"] { --text-contribucion: 1.125rem; }
+}
+
+/* La tinta: los mismos papeles en el tema oscuro. Va en `base`, que gana a
+ * `theme` por ir después. Las opacidades, escritas como en las utilidades de
+ * Tailwind. */
+@layer base {
+  .dark {
+    --color-fondo: var(--color-slate-950);
+    --color-superficie: var(--color-slate-900);
+    --color-superficie-hundida: var(--color-slate-800);
+    --color-superficie-honda: var(--color-slate-700);
+    /* Medio tono más claro que lo hundido, para que se vea sobre él. */
+    --color-borde: color-mix(in srgb, var(--color-slate-700) 50%, var(--color-slate-800));
+    --color-borde-control: var(--color-slate-500);
+    --color-texto: var(--color-arena-100);
+    --color-texto-suave: var(--color-slate-400);
+    /* La letra de lo neutro sobre lo hondo (`lienzo-hundido`, la fila bajo el
+     * puntero): el suave daría 3,9:1 sobre slate-700. En el claro no hace
+     * falta, y sin declararla vale el suave. */
+    --texto-sobre-honda: var(--color-slate-300);
+
+    --color-primario: var(--color-arena-100);
+    --color-sobre-primario: var(--color-slate-900);
+    --color-acento: var(--color-blue-300);
+    --color-sobre-acento: var(--color-slate-900);
+
+    --color-exito: var(--color-emerald-300);
+    --color-exito-fondo: color-mix(in oklab, var(--color-emerald-950) 40%, transparent);
+    --color-exito-borde: var(--color-emerald-800);
+    --color-aviso: var(--color-amber-200);
+    --color-aviso-fondo: color-mix(in oklab, var(--color-amber-950) 40%, transparent);
+    --color-aviso-borde: var(--color-amber-800);
+    --color-peligro: var(--color-red-300);
+    --color-peligro-fondo: color-mix(in oklab, var(--color-red-950) 40%, transparent);
+    --color-peligro-borde: var(--color-red-800);
+    --color-info: var(--color-blue-300);
+    --color-info-fondo: color-mix(in oklab, var(--color-blue-950) 40%, transparent);
+    --color-info-borde: var(--color-blue-800);
+
+    --color-demo: var(--color-violet-300);
+    --color-demo-fondo: color-mix(in oklab, var(--color-violet-950) 50%, transparent);
+    --color-demo-borde: var(--color-violet-700);
+
+    --opacidad-velo: 75%;
+
+    --color-realce: color-mix(in srgb, var(--color-slate-800) 30%, var(--color-slate-900));
+    --color-resaltado: color-mix(in srgb, var(--color-amber-700) 55%, var(--color-slate-900));
+    --color-sobre-resaltado: var(--color-amber-50);
+    --color-seleccion: var(--color-slate-700);
+
+    --color-sombra: color-mix(in oklab, var(--color-black) 40%, transparent);
+    --color-sombra-amplia: color-mix(in oklab, var(--color-black) 60%, transparent);
+  }
+}
+
+/* Más contraste (`prefers-contrast: more`): los mismos papeles un tono más
+ * allá, en los dos temas. Texto, el suave incluido, por encima de 7:1 (WCAG
+ * 1.4.6) y el grande de 4,5:1; bordes de tarjetas, tablas y avisos de 3:1, y la
+ * frontera de un campo de 4,5:1. El velo apaga más y la selección se distingue
+ * más; en claro, también el resaltado de búsqueda (en la tinta, aclararlo
+ * restaría contraste a su texto).
+ *
+ * Solo cambian tokens. Los enlaces que solo se distinguen por el color se
+ * subrayan y el anillo del foco engorda (en sus piezas, más abajo). El claro se
+ * nombra `:root:not(.dark)`: `:root` a secas ganaría a la tinta del `<html>`
+ * oscuro en lo que esta no redeclarara. */
+@layer base {
+  @media (prefers-contrast: more) {
+    :root:not(.dark) {
+      --color-borde: var(--color-arena-500);
+      --color-borde-control: var(--color-arena-700);
+      --color-texto-suave: var(--color-arena-800);
+
+      --color-acento: var(--color-blue-900);
+
+      --color-exito: var(--color-emerald-900);
+      --color-exito-borde: var(--color-emerald-600);
+      --color-aviso: var(--color-amber-900);
+      --color-aviso-borde: var(--color-amber-700);
+      --color-peligro: var(--color-red-800);
+      --color-peligro-borde: var(--color-red-600);
+      --color-info: var(--color-blue-900);
+      --color-info-borde: var(--color-blue-600);
+      --color-demo: var(--color-violet-800);
+      --color-demo-borde: var(--color-violet-600);
+
+      --opacidad-velo: 75%;
+      --color-resaltado: var(--color-amber-200);
+      --color-seleccion: var(--color-arena-400);
+    }
+    .dark {
+      --color-borde: var(--color-slate-500);
+      --color-borde-control: var(--color-slate-400);
+      --color-texto-suave: var(--color-slate-300);
+      --texto-sobre-honda: var(--color-slate-200);
+
+      --color-acento: var(--color-blue-200);
+
+      --color-exito: var(--color-emerald-200);
+      --color-exito-borde: var(--color-emerald-500);
+      --color-aviso: var(--color-amber-100);
+      --color-aviso-borde: var(--color-amber-500);
+      --color-peligro: var(--color-red-200);
+      --color-peligro-borde: var(--color-red-500);
+      --color-info: var(--color-blue-200);
+      --color-info-borde: var(--color-blue-500);
+      --color-demo: var(--color-violet-200);
+      --color-demo-borde: var(--color-violet-500);
+
+      --opacidad-velo: 85%;
+      /* A medio tono entre 600 y 700, como el borde de la tinta: en 600, el
+         texto seleccionado llega por poco al 7:1 de este bloque (7,02). */
+      --color-seleccion: color-mix(in srgb, var(--color-slate-600) 50%, var(--color-slate-700));
+    }
+  }
+}
+
+/* Los controles nativos (lista de `<select>`, calendario de fecha, barras de
+ * desplazamiento) leen `color-scheme`, no `.dark`: sin declararlo, el navegador
+ * los pinta en claro, y el tema oscuro sacaría listas claras. Se declaran los
+ * dos sentidos, aunque el claro sea el de fábrica. */
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+/* El cierre de la portada va en la tinta en los dos temas. En el oscuro, ese
+ * fondo es el de la página y se fundiría con la banda anterior: sube a la
+ * superficie, y el pie que le sigue queda en el fondo. */
+:root.dark [data-cierre] { background-color: var(--color-superficie); }
+
+/* Tailwind busca las clases en el código de `src/`, donde van las plantillas, y
+ * en `index.html`, y en nada más: si recorriera el proyecto entero, el paquete
+ * llevaría las que solo nombran las comprobaciones (los ejemplos del detector
+ * de `compila`, prohibidos en las plantillas), y cambiaría con ellas.
+ *
+ * Lee el código como texto, y una negación entre espacios (`|| !campo`) le
+ * parece la clase `campo` con `!important`. Las que llevan el nombre de una
+ * utilidad de esta hoja se apartan a mano, y `compila` dice si falta alguna. Y
+ * una palabra corriente (`static`, `resize`) le parece una utilidad: también
+ * se apartan las que ninguna plantilla usa. Quien use una la quita.
+ *
+ * Cada carpeta va por su nombre, y no en un patrón: con él, Tailwind se salta
+ * lo que ignore el `.gitignore` de un repositorio de más arriba, y el ZIP del
+ * código, descomprimido dentro, saldría casi sin hoja y sin avisar. */
+@source "./*.ts";
+@source "./components";
+@source "./services";
+@source "../index.html";
+@source not inline("{!ahora,!campo,!destino,!opcion,ordinal,resize,static,table,transform,transition,visible}");
+
+/* El epígrafe, lo único en versales de la interfaz: encabeza secciones («En
+ * este comicio», «Las casas») y rotula las huellas de un sello. Los demás
+ * datos, anotaciones y rótulos van en `micro`, sin versales. */
+@utility epigrafe {
+  @apply text-micro font-semibold uppercase text-texto-suave;
+  letter-spacing: 0.08em;
+}
+
+/* Los papeles de la letra, además del título y la interfaz:
+ *
+ *   · `sello`: lo que se copia o se rehace tal cual (huellas, ficheros,
+ *     órdenes, códigos, claves y fórmulas), en la monoespaciada, IBM Plex
+ *     Mono. Con `<code>` y `<kbd>`, que la toman del reglaje de Tailwind, es lo
+ *     único que la pide: una cifra que se lee y se compara va en Inter con
+ *     cifras tabulares (`tabular-nums`), y la marca de la DEMO, en la letra de
+ *     la interfaz. Así la letra del sello solo se descarga donde hay un sello,
+ *     código o una tecla. La monoespaciada escrita a mano la detecta `compila`.
+ *   · `firma`: el nombre que firma una contribución, un mensaje o un aviso de
+ *     la casa, en la cursiva con remate. Mide lo que la seminegra de Inter, y
+ *     las tarjetas del duelo no cambian de alto. Tapada, la firma es una barra
+ *     sin texto, y la frase que solo se oye va en esta letra, que así ya está
+ *     cuando se destapa (lo mira `respaldo`).
+ *
+ * La contribución, donde se escribe y donde se juzga, va en Newsreader redonda
+ * (`font-serif`), como los títulos pero sin su peso. */
+@utility sello {
+  @apply font-mono;
+}
+@utility firma {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* El cajetín: la caja del sello de un documento, con doble filete del texto,
+ * como la de un sello de registro. El de dentro lo pinta un `::before` con
+ * borde, y no una sombra, para que no dependa del fondo y siga en colores
+ * forzados; no recibe clics. */
+@utility cajetin {
+  position: relative;
+  border: 1px solid var(--color-texto);
+  &::before {
+    content: ""; position: absolute; inset: 3px;
+    border: 1px solid var(--color-texto);
+    pointer-events: none;
+  }
+}
+
+/* El sello de un documento (huella.component.ts). La huella nunca cede su
+ * renglón: las acciones van en el de los datos, si la caja mide 40rem, y si no,
+ * bajo ella. */
+@utility sello-documento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "datos" "huella" "acciones" "notas";
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  & > [data-datos] { grid-area: datos; }
+  & > [data-sello-publicada] { grid-area: publicada; }
+  & > [data-sello-huella] { grid-area: huella; }
+  & > [data-acciones] { grid-area: acciones; }
+  & > [data-notas-descarga] { grid-area: notas; }
+  /* La huella publicada, cuando ya no es la del archivo, sobre la de este. */
+  &:has(> [data-sello-publicada]) { grid-template-areas: "datos" "publicada" "huella" "acciones" "notas"; }
+  @container (width >= 40rem) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "datos acciones" "huella huella" "notas notas";
+    &:has(> [data-sello-publicada]) { grid-template-areas: "datos acciones" "publicada publicada" "huella huella" "notas notas"; }
+  }
+}
+/* La orden del verificador (transparencia.component.ts), de una pieza
+ * mientras quepa en su renglón. Si ni sola cabe (espaciado de WCAG 1.4.12,
+ * letra muy grande), se parte por su espacio y no ensancha la página. */
+@utility orden-consola {
+  @apply inline-block max-w-full px-1.5 py-0.5 rounded-control bg-superficie border border-borde sello text-micro text-texto select-all;
+}
+
+/* Cada `:hover` de esta hoja va tras `@media (hover: hover)`, como los `hover:`
+ * de Tailwind: en pantalla táctil lo último tocado queda en `:hover`. Lo que se
+ * pulsa usa `encima` (arriba). Lo vigila `compila`; la excepción son los
+ * globos de las pistas. */
+
+/* Las tablas, como los libros de un registro: sin caja, sobre la página. El
+ * filete del texto abre, y el pelo separa y cierra, como en las secciones: una
+ * tabla que cerrara con el del texto haría doble raya con el que abre lo que la
+ * sigue.
+ *
+ * Lo que ha de ser opaco (la cabecera, que se clava, y la columna de la
+ * acción) toma el lienzo: el fondo sobre el que se posa la tabla, que es la
+ * página salvo donde una caja diga otro (`--lienzo`). */
+@utility libro {
+  @apply border-t-2 border-b border-texto border-b-borde;
+}
+
+/* El carril de una tabla: un libro que se desplaza de lado. */
+@utility marco-tabla {
+  @apply overflow-x-auto libro;
+}
+
+/* El aire y la letra de las tablas en su carril. Los 1,75rem de los extremos
+ * separan la primera columna del borde y dejan sitio al globo de la última.
+ *
+ * En papel, apretadas como las tablas del manual, sin globos que guardar. Con el
+ * relleno de la pantalla, el registro de una casa pequeña se iría a doce hojas,
+ * con la acción en una columna de 200 px, y el libro de Comparaciones, a
+ * dieciséis.
+ *
+ * En la capa de los componentes: una utilidad en una celda lo ajusta (el
+ * desglose del servicio va más apretado), y las fichas, sin capa, lo pisan. */
+@layer components {
+  .marco-tabla table {
+    width: 100%; text-align: left;
+    font-size: var(--text-pequeno); line-height: var(--text-pequeno--line-height);
+  }
+  .marco-tabla :is(th, td) { padding: 0.875rem 1.25rem; }
+  .marco-tabla :is(th, td):first-child { padding-left: 1.75rem; }
+  .marco-tabla :is(th, td):last-child { padding-right: 1.75rem; }
+  @media print {
+    .marco-tabla :is(th, td) { padding: 0.5rem 1rem 0.5rem 0; }
+    .marco-tabla :is(th, td):first-child { padding-left: 0; }
+    .marco-tabla :is(th, td):last-child { padding-right: 0; }
+  }
+}
+
+/* Sin `@apply`: sus dos clases son también las de cualquier filete de abajo
+ * (el de la barra), y `compila` vería la utilidad escrita a mano. */
+@utility fila-cabecera {
+  border-bottom: 1px solid var(--color-texto);
+  background-color: var(--lienzo, var(--color-fondo));
+}
+
+/* Sin `@apply`: seminegra en el texto es también cualquier nombre destacado, y
+ * el detector de `compila` los confundiría. */
+@utility celda-cabecera {
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+/* El lienzo de lo que va en una caja de la superficie. Y lo neutro que va
+ * encima (`--neutra`: la ficha de un número que solo se lee, la chapa de un
+ * dato), un paso más hondo que él: hundido, como sobre la página. */
+@utility lienzo-superficie {
+  --lienzo: var(--color-superficie);
+  --neutra: var(--color-superficie-hundida);
+  --neutra-letra: var(--color-texto-suave);
+}
+
+/* El de lo hundido (un desplegable, la cabecera de un grupo de filas): lo
+ * neutro, otro paso más hondo. Del mismo gris que su lienzo, la ficha o la
+ * chapa perdería su caja, y con ella su forma, que es su clase. */
+@utility lienzo-hundido {
+  --lienzo: var(--color-superficie-hundida);
+  --neutra: var(--color-superficie-honda);
+  --neutra-letra: var(--texto-sobre-honda, var(--color-texto-suave));
+}
+
+/* El fondo de lo neutro: la pista de una barra, y la ficha y la chapa neutras
+ * (más abajo). Un paso más hondo que su lienzo (`--neutra`) y, donde ningún
+ * lienzo lo dice, hundido. La ficha y la chapa lo aplican tras su letra y no
+ * delante: `compila` las leería como solo este fondo, y vería cada pista
+ * escrita a mano como una de ellas. */
+@utility fondo-neutro { background-color: var(--neutra, var(--color-superficie-hundida)); }
+
+@utility filas-separadas {
+  @apply divide-y divide-borde;
+}
+
+/* El realce de la fila, en el claro, es el gris de lo hundido: lo neutro de la
+ * fila baja otro paso mientras dura. */
+@utility fila-cuerpo {
+  transition: background-color var(--paso-breve) var(--curva);
+  @media (hover: hover) { &:hover { background-color: var(--color-realce); --neutra: var(--color-superficie-honda); --neutra-letra: var(--texto-sobre-honda, var(--color-texto-suave)); } }
+}
+
+/* Un nombre en su celda: de una pieza hasta su tope y, si pasa, entre
+ * palabras. `max-content` pide a la tabla el ancho entero del nombre, y el
+ * tope impide que pida más: el corto no se parte aunque falte sitio, y el largo
+ * no ensancha la tabla. El tope es el menor de dos, 14rem o el 22 % del carril,
+ * que es contenedor y tiene ancho antes que la tabla (un porcentaje no contaría
+ * al medirla); la marca «Tú» lo alarga lo que ocupa. Así el censo va en fila en
+ * cuanto deja las fichas, aun con nombre y vínculo largos. En la ficha manda
+ * su ancho. */
+@utility de-una-pieza {
+  display: inline-block;
+  width: max-content;
+  max-width: min(14rem, 22cqi);
+  white-space: normal;
+  &:has(> app-marca-propia) { max-width: calc(min(14rem, 22cqi) + 2.75rem); }
+}
+
+/* La columna de la acción, clavada al borde derecho, para que no quede fuera
+ * de la vista en las tablas que terminan en ella.
+ *
+ * Opaca, con el realce de la fila repetido, porque la fila lo pinta debajo de
+ * la celda (por eso el realce es opaco). Las celdas de fila entera no se
+ * clavan: se sujetan con `ancho-del-carril`, y el carril es contenedor. Una
+ * sombra avisa de lo que hay debajo (`scroll-state`); sin soporte, no hay
+ * sombra. El tipo va en una segunda declaración: un valor desconocido invalida
+ * la declaración entera, y con `scroll-state` en el atajo, un navegador que no
+ * lo entiende perdería también el nombre y el `inline-size`. */
+.accion-fija { container: carril / inline-size; container-type: inline-size scroll-state; }
+
+/* Se clava mientras la tabla va en fila (en fichas, los botones de la
+ * verificación no dejarían sitio al nombre) o siempre si la columna es
+ * estrecha (`.estrecha`, el sobre del directorio). El corte es el de las
+ * fichas, 44,5rem; las variables van en la tabla porque el carril no puede
+ * consultar su propio ancho. */
+@container fichas (width >= 44.5rem) {
+  .accion-fija > table { --clavada: sticky; --sombra: ''; }
+}
+.accion-fija.estrecha { --clavada: sticky; --sombra: ''; }
+
+.accion-fija :is(th, td):last-child:not([colspan]) {
+  position: var(--clavada, static);
+  right: 0;
+  z-index: 1;
+  background-color: var(--lienzo, var(--color-fondo));
+}
+
+/* La fila propia repite su tinte en la celda clavada, que por ser opaca lo
+ * taparía. Al pasar, la celda sigue el realce de la fila. */
+.accion-fija tr[data-propia] > td:last-child:not([colspan]) {
+  background-image: linear-gradient(var(--color-info-fondo), var(--color-info-fondo));
+}
+@media (hover: hover) {
+  .accion-fija tr:hover > td:last-child:not([colspan]) { background-color: var(--color-realce); }
+  .accion-fija tr[data-propia]:hover > td:last-child:not([colspan]) { background-image: none; }
+}
+
+.accion-fija :is(th, td):last-child:not([colspan])::before {
+  content: var(--sombra, none);
+  position: absolute;
+  inset-block: 0;
+  right: 100%;
+  width: 0.75rem;
+  background: linear-gradient(to left, var(--color-sombra), transparent);
+  opacity: 0;
+  transition: opacity var(--paso-breve) var(--curva);
+  pointer-events: none;
+}
+@container carril scroll-state(scrollable: inline-end) {
+  .accion-fija :is(th, td):last-child:not([colspan])::before { opacity: 1; }
+}
+
+/* En fila, la chapa de una celda no se parte, porque en dos renglones se
+ * deforma; su columna se lo cobra a las de texto, que se parten mejor. En
+ * fichas sí se parte, como lo que en fila va de una pieza (`whitespace-nowrap`:
+ * quién cotejó una cuenta). */
+.marco-tabla td .chapa { white-space: nowrap; }
+
+/* Las piezas de una celda (quién cotejó una cuenta, y cuándo) comparten renglón
+ * solo si la tabla tiene sitio de sobra: en una estrecha, el renglón se llevaría
+ * el ancho de las demás columnas, y los nombres se partirían en tres. Juntas,
+ * la cola de cotejo pide 68rem; de ahí el corte en 70. */
+.marco-tabla td .pieza { display: block; }
+@container fichas (width >= 70rem) {
+  .marco-tabla td .pieza { display: inline-block; }
+}
+
+/* La cabecera con su huso («Fecha (UTC)») va de una pieza en fila: si se
+ * partiera, la acción del registro, larga, se quedaría con lo que sobra. Con
+ * las celdas apretadas cabe desde que la tabla deja las fichas, aun con actores
+ * de 58 letras; en papel, con el relleno de las tablas del manual, también. */
+@container fichas (width >= 44.5rem) {
+  .marco-tabla th.con-huso { white-space: nowrap; }
+}
+@media print {
+  .marco-tabla th.con-huso { white-space: nowrap; }
+}
+
+/* El aire entre columnas crece con el carril, sin saltos, de 1,5rem recién
+ * salida la tabla de las fichas a 2,5rem desde 70rem. Con 2,5rem fijos, la de
+ * Espacios no cabría en fila entre 768 y 834 px. Solo en pantalla: en papel,
+ * el relleno es el de las tablas del manual, también en una hoja tumbada
+ * (`marco-tabla`). */
+@media screen {
+  @container fichas (width >= 44.5rem) {
+    .tabla-en-fichas table :is(th, td):not(:first-child) { padding-left: clamp(0.75rem, 2.5cqi - 0.5rem, 1.25rem); }
+    .tabla-en-fichas table :is(th, td):not(:last-child) { padding-right: clamp(0.75rem, 2.5cqi - 0.5rem, 1.25rem); }
+  }
+}
+
+/* Lo que comparten las tablas en fichas, cada una en su corte. La cabecera se
+ * aparta de la vista y no del lector de pantalla (`apartado`). `!important`
+ * porque la regla de la cabecera clavada (más abajo) la pone `sticky` desde
+ * 40rem de página: de vuelta en el flujo ensancharía la tabla, el corte se
+ * cruzaría una y otra vez y la página temblaría. */
+@utility en-fichas {
+  & thead { @apply apartado; position: absolute !important; }
+  & :is(table, tbody) { display: block; }
+}
+
+/* Las tablas, en fichas cuando su carril (contenedor `fichas`) no llega a
+ * 44,5rem: el número arriba a la izquierda y las demás celdas a su lado, una
+ * debajo de otra.
+ *
+ * El corte es del carril y no de la página porque lo que pide una tabla crece
+ * con la letra, y en una consulta de contenedor el rem es la letra elegida.
+ * Sin ancho mínimo en píxeles, que haría desplazarse la tabla de lado. La
+ * de Espacios, más ancha, se desplaza con su acción clavada. En papel van en
+ * fila, que gasta menos hojas. Atributos de celda:
+ *
+ *   · `data-rotulo` antepone el nombre de la columna a lo que solo no dice qué
+ *     es («Censo 60»), en el mismo renglón. Lo suyo (`app-marcado` o
+ *     `data-valor`) va de una pieza: si no cabe al lado, baja entero, y no
+ *     sigue bajo el rótulo;
+ *   · `data-cifra` pone el rótulo encima, para cifras que se comparan entre
+ *     fichas (las de cada referente);
+ *   · `data-en-linea` deja la celda a su ancho para compartir renglón
+ *     (comparación y votante, el autor de un acta con su fecha); se centra en
+ *     él, salvo las cifras, que con el rótulo encima miden dos. Si no cabe
+ *     ni sola en su renglón, encoge y se parte, como las demás;
+ *   · `data-en-linea="estado"` y `"accion"` llevan el estado y lo que se hace
+ *     con él (el de una cuenta y su rol, el de una casa y la entrada en ella)
+ *     a un renglón propio, al pie de la ficha: lo de encima comparte el suyo
+ *     sin arrastrarlos. Un `::after` del ancho entero y sin alto los separa de
+ *     lo de encima; el hueco entre renglones que añade se compensa subiéndolos
+ *     otro tanto, y no con un margen, que se comería el que los separa a los
+ *     dos si no caben a la par;
+ *   · `data-principal` la sube al primer lugar (el texto, en la clasificación);
+ *   · `data-solo-en-fila` la quita porque en la ficha no diría nada (la acción
+ *     vacía de una cuenta activada);
+ *   · `data-huso` pone tras la hora de un documento su huso, que en fila dice
+ *     la cabecera («12:59:00 UTC»), sin separarlo de ella.
+ *
+ * Cada tabla declara sus roles en el marcado, porque en bloque los pierde. Las
+ * filas de una sola celda siguen ocupando la fila entera. */
+.tabla-en-fichas { container: fichas / inline-size; }
+/* La letra del rótulo de cada dato en todas las fichas (`data-rotulo`): una vez,
+ * fuera de sus cortes. Sin `content` no hay seudoelemento, y en fila no pinta
+ * nada; cada corte pone el suyo. */
+:is(.tabla-en-fichas, .precios-en-fichas, .suavizado-en-fichas, .acierto-en-fichas) td[data-rotulo]::before,
+.manual .carril-manual td + td::before {
+  font-size: var(--text-micro); line-height: var(--text-micro--line-height); font-weight: 500; color: var(--color-texto-suave);
+}
+.tabla-en-fichas.accion-fija { container: carril fichas / inline-size; container-type: inline-size scroll-state; }
+@media screen {
+  @container fichas (width < 44.5rem) {
+    .tabla-en-fichas { @apply en-fichas; }
+    .tabla-en-fichas tbody tr:not(:has(> td[colspan])) {
+      position: relative; display: flex; flex-wrap: wrap; align-items: flex-start;
+      column-gap: 1.25rem; row-gap: 0.5rem; padding: 1rem 1.25rem 1rem 3.625rem;
+    }
+    .tabla-en-fichas tbody tr:has(> td[colspan]) { display: block; }
+    /* En ficha, el relleno es el de la fila, y no el del carril
+     * (`marco-tabla`), que esta regla, sin capa, pisa. La celda de la acción va
+     * transparente, sobre la ficha. Lo que se mide por su texto (un botón, una
+     * pista) se parte dentro de una palabra que no le cabe en vez de salirse de
+     * la ficha (`anywhere`, que cuenta para su ancho; `break-word` no). */
+    .tabla-en-fichas tbody td:not([colspan]) { display: block; flex: 1 0 100%; min-width: 0; padding: 0; text-align: start; overflow-wrap: anywhere; }
+    /* Con el dedo, la ficha que se pulsa y comparte renglón lleva 6 px arriba
+     * y abajo: entre renglones van 8, y las de dos seguidos (la contribución y
+     * quien vota, en las comparaciones) quedan a 44 px, cada una con su diana
+     * entera. Las demás no tienen otra tan cerca, y ese aire las apartaría del
+     * renglón que numeran. */
+    .tabla-en-fichas tbody td[data-en-linea]:not([data-cifra]) :is(a, button).ficha { @variant dedo { margin-block: 0.375rem; } }
+    /* Lo que en fila se recorta o no se parte (un nombre, un vínculo, el «Tú»)
+     * aquí parte renglón, para no salirse de la ficha. */
+    .tabla-en-fichas tbody td.whitespace-nowrap { white-space: normal; }
+    /* El número, centrado en el primer renglón: el de la fecha y la hora, en la
+     * letra más pequeña, toma el alto de los demás, y el de un referente, que
+     * abre con la ficha de su contribución, es más alto. */
+    .tabla-en-fichas tbody td:first-child:not([colspan]) { position: absolute; left: 1.25rem; top: 0.875rem; }
+    .tabla-en-fichas tbody tr:has(> td[data-principal]) > td:first-child { top: 1rem; }
+    .tabla-en-fichas tbody td[data-huso] { line-height: 1.25rem; }
+    .tabla-en-fichas tbody td[data-en-linea] { flex: 0 1 auto; }
+    .tabla-en-fichas tbody td[data-en-linea]:not([data-cifra]) { align-self: center; }
+    .tabla-en-fichas tbody tr:has(> td[data-en-linea="estado"]) { padding-bottom: 0.5rem; }
+    .tabla-en-fichas tbody tr:has(> td[data-en-linea="estado"])::after { content: ''; order: 1; flex-basis: 100%; }
+    .tabla-en-fichas tbody tr:has(> td[data-en-linea="estado"]) > td:is([data-en-linea="estado"], [data-en-linea="accion"]) { order: 2; translate: 0 -0.5rem; }
+    .tabla-en-fichas tbody td[data-solo-en-fila] { display: none; }
+    .tabla-en-fichas tbody td[data-huso]::after { content: '\a0' attr(data-huso); }
+    .tabla-en-fichas tbody td :is(.chapa, .whitespace-nowrap) { white-space: normal; }
+    .tabla-en-fichas tbody td[data-principal] { order: -1; }
+    .tabla-en-fichas tbody td:last-child:not([colspan]) { background-color: transparent !important; }
+    .tabla-en-fichas tbody td > .justify-center { justify-content: flex-start; }
+    .tabla-en-fichas tbody td > .justify-center:not(.con-aspa) { flex-wrap: wrap; }
+    /* El botón sutil con rótulo («Reemitir código», «Declinar») no tiene caja:
+     * lo que se ve es su texto. Si abre renglón, su texto va a ras de la
+     * columna, como lo de encima, y no 13 px adentro: se mete en el margen lo
+     * que miden su relleno y su borde, que no se ve. Lo que lo precede se
+     * aparta eso mismo, y si caben en un renglón no cambia ni lo que los separa
+     * ni dónde se parten. En fila, centrados en su columna, no se tocan. */
+    .tabla-en-fichas tbody td > .justify-center > .boton-sutil.boton-36:not(.boton-signo) { margin-inline-start: calc(-0.75rem - 1px); }
+    .tabla-en-fichas tbody td > .justify-center > :has(+ .boton-sutil.boton-36:not(.boton-signo)) { margin-inline-end: calc(0.75rem + 1px); }
+    /* El campo y, tras lo que dice, su acto, sin salirse de la ficha. */
+    .tabla-en-fichas .campo-con-acto { grid-template-columns: minmax(0, 18rem); }
+    .tabla-en-fichas .campo-con-acto > .con-aspa { grid-area: auto; margin-top: 0.5rem; }
+    .tabla-en-fichas td[data-rotulo]::before { content: attr(data-rotulo) ' '; margin-inline-end: 0.25rem; }
+    .tabla-en-fichas td[data-cifra]::before { content: attr(data-rotulo); display: block; margin: 0 0 0.125rem; }
+    /* En la última celda, el `::before` es la sombra de la columna clavada
+     * (`accion-fija`), que en fichas no se clava: lleva también su rótulo. */
+    .tabla-en-fichas tbody td[data-rotulo]:last-child:not([colspan])::before { content: attr(data-rotulo) ' '; position: static; opacity: 1; background: none; }
+    .tabla-en-fichas td[data-rotulo]:not([data-cifra]) > :is(app-marcado, [data-valor]) { display: inline-block; max-width: 100%; }
+    .tabla-en-fichas tbody td .de-una-pieza { width: auto; max-width: 100%; }
+    /* El desplegable que en fila va entero (`min-w-max`, el rol en Permisos)
+     * no pasa de su ficha: si su valor no cabe, acaba en puntos
+     * suspensivos. */
+    .tabla-en-fichas tbody td .lista { min-width: 0; }
+  }
+  /* Con la ficha estrecha para su letra, el número deja su margen y va encima,
+   * en su renglón. A su lado, a 320 px con la letra del navegador a 28 px, a lo
+   * de la ficha le quedarían 4,5rem, y ni «Esperando» ni «Declinar» cabrían
+   * con el espaciado de quien lee. Con 11rem de ficha, a su lado quedan 6rem,
+   * lo que piden. */
+  @container fichas (width < 11rem) {
+    .tabla-en-fichas tbody tr:not(:has(> td[colspan])) { padding-left: 1.25rem; }
+    .tabla-en-fichas tbody td:first-child:not([colspan]) { position: static; order: -2; }
+  }
+}
+
+/* En una casa, Permisos lleva dos tablas con las mismas columnas, una sobre
+ * otra: con los mismos anchos se leen como una. El vínculo se queda con lo que
+ * sobra. Por debajo de 1024 px esos anchos no siempre caben: cada columna toma
+ * entonces lo que pide su contenido, y las tablas dejan de casar antes que
+ * salirse de su carril. Lo vigila `permisos`. */
+.columnas-de-permisos > thead th:nth-child(1) { width: 8%; }
+.columnas-de-permisos > thead th:nth-child(2) { width: 28%; }
+.columnas-de-permisos > thead th:nth-child(n+4) { width: 19%; }
+
+/* La tabla de precios del Propietario, en fichas, en el corte de las demás: en
+ * fila pide 42,9rem, y con el índice al lado y la letra muy grande su carril
+ * (`precios`) se queda corto aun a 1024 px.
+ *
+ * Las cuatro cifras van en fila mientras caben sus rótulos; si no, de dos en
+ * dos. Los 19rem: cuatro «Expresión» de 3,6rem, tres huecos y el aire suman
+ * 18,5, más medio para la letra de respaldo. Cada una va centrada bajo su
+ * rótulo, y no a la derecha como en la tabla: en una ficha no tiene otra encima
+ * con que casar. */
+.precios-en-fichas { container: precios / inline-size; }
+@media screen {
+  @container precios (width < 44.5rem) {
+    .precios-en-fichas { @apply en-fichas; }
+    .precios-en-fichas tbody tr {
+      display: flex; flex-wrap: wrap; align-items: center;
+      column-gap: 0.75rem; row-gap: 0.625rem; padding: 0.875rem 1rem;
+    }
+    .precios-en-fichas tbody td { display: block; min-width: 0; padding: 0; white-space: normal; }
+    .precios-en-fichas tbody td:first-child { flex: 1 0 100%; }
+    .precios-en-fichas tbody td[data-rotulo] { flex: 1 0 calc((100% - 3 * 0.75rem) / 4); text-align: center; }
+    .precios-en-fichas tbody td:nth-last-child(2) { flex: 1 1 auto; text-align: start; }
+    .precios-en-fichas tbody td:last-child { flex: 1 1 auto; text-align: end; }
+    .precios-en-fichas td[data-rotulo]::before { content: attr(data-rotulo); display: block; margin-bottom: 0.125rem; }
+    .precios-en-fichas tbody td .chapa { white-space: normal; }
+  }
+}
+@container precios (width < 19rem) {
+  .precios-en-fichas tbody td[data-rotulo] { flex-basis: calc((100% - 0.75rem) / 2); }
+}
+
+/* La cifra de cada término de la fórmula del precio (servicio.component.ts),
+ * de una pieza y con la letra de un título pequeño, salvo si no cabe en su
+ * celda: entonces la letra baja lo justo. La celda, sin caja ni relleno, es
+ * la rejilla entera, o su mitad o su cuarta parte menos los 1,5rem que separan
+ * las columnas (una, dos o cuatro según su contenedor). Cada signo de la cifra
+ * (`--signos`, cuántos lleva) mide como mucho 0,78 veces la letra: un dígito,
+ * 0,65, y 0,12 más con el espaciado de quien lee. Sin esto, con la letra
+ * grande, la cifra se saldría de su celda, y de la página. */
+.cifra-de-termino {
+  --hueco: 100cqi;
+  font-size: min(var(--text-titulo-3), var(--hueco) / (var(--signos, 1) * 0.78));
+  line-height: var(--text-titulo-3--line-height);
+}
+@container (width >= 20rem) { .cifra-de-termino { --hueco: calc((100cqi - 1.5rem) / 2); } }
+@container (width >= 42rem) { .cifra-de-termino { --hueco: calc((100cqi - 4.5rem) / 4); } }
+
+/* Los dos totales de la cuenta del servicio (cuenta-del-servicio.component.ts):
+ * si uno no cabe en su renglón, que es su contenedor, la letra baja lo justo,
+ * con la medida por signo de los términos. Sin esto, con la tarifa más alta y la
+ * letra muy grande, la cifra se saldría de la página. */
+.cifra-de-total {
+  font-size: min(var(--text-titulo-2), 100cqi / (var(--signos, 1) * 0.78));
+}
+
+/* La tabla del suavizado (metodología), en fichas. En fila pide 14,9rem con el
+ * espaciado de quien lee, y a 390 px con la letra del navegador a 28 px le
+ * quedarían 11,9rem; el corte lleva medio más, para la letra de respaldo. Una
+ * palabra más ancha que la ficha se parte por dentro (el tope de la celda
+ * impide que su mínimo pase del renglón). Cada cifra va a ras de su rótulo, y
+ * no a la derecha como en la tabla: no tiene otra encima con que casar. */
+.suavizado-en-fichas { container: suavizado / inline-size; }
+.suavizado-en-fichas table { @apply libro; }
+@media screen {
+  @container suavizado (width < 15.5rem) {
+    .suavizado-en-fichas { @apply en-fichas; }
+    .suavizado-en-fichas tbody tr { display: flex; flex-wrap: wrap; column-gap: 0.75rem; row-gap: 0.5rem; padding-block: 0.75rem; }
+    .suavizado-en-fichas tbody td {
+      display: block; flex: 1 0 calc((100% - 0.75rem) / 2); max-width: 100%;
+      padding: 0; text-align: start;
+    }
+    .suavizado-en-fichas td[data-rotulo]::before { content: attr(data-rotulo); display: block; margin-bottom: 0.125rem; }
+  }
+}
+
+/* La tabla del acierto (metodología), igual. Sus rótulos son frases, y en fila
+ * piden más que las cifras del suavizado: el corte va en 26rem. */
+.acierto-en-fichas { container: acierto / inline-size; }
+.acierto-en-fichas table { @apply libro; }
+@media screen {
+  @container acierto (width < 26rem) {
+    .acierto-en-fichas { @apply en-fichas; }
+    .acierto-en-fichas tbody tr { display: flex; flex-direction: column; row-gap: 0.5rem; padding-block: 0.75rem; }
+    .acierto-en-fichas tbody td { display: block; max-width: 100%; padding: 0; text-align: start; }
+    .acierto-en-fichas td[data-rotulo]::before { content: attr(data-rotulo); display: block; margin-bottom: 0.125rem; }
+  }
+}
+
+/* El carril de una tabla que cabe (`data-cabe`, carril.directive.ts) no se
+ * desplaza ni recorta: no tiene esquinas que redondear. Con `overflow`
+ * (`auto`, `hidden` o `clip`, o con `contain: paint`), Chrome cuenta como
+ * salto (CLS) lo que se mueve dentro mientras la página lo compensa
+ * desplazándose, aunque en pantalla nada se mueva: los tramos que suben encima
+ * de una fila lejana (`pintarDesdeSuTramo`) o lo que crece encima de la vista
+ * y el navegador ancla. En papel el carril se parte en hojas. */
+@media screen {
+  .marco-tabla[data-cabe] { overflow: visible; }
+}
+
+/* Lo que da su anchura a una columna desde su cabecera, sin verse ni ocupar
+ * alto: lo más ancho de la lista entera, aunque aún no esté pintado
+ * (`MedidasDelLibro`, tabla-comparaciones). Con la letra y el peso de las
+ * celdas, no los de la cabecera, que va más menuda y seminegra: mediría de
+ * menos, y las columnas volverían a moverse a cada tramo. Recortado, para no
+ * ensanchar el carril donde la cabecera no se ve (fichas). */
+.medida { height: 0; overflow: hidden; visibility: hidden; font-size: var(--text-pequeno); font-weight: normal; }
+
+/* La cabecera de una tabla larga se queda bajo la barra mientras se lee.
+ *
+ * Solo donde la tabla cabe: el carril que se desplaza de lado es contenedor de
+ * desplazamiento, y lo clavado se clavaría a él. Cuando cabe, ya no lo es
+ * (arriba). No se clava en fichas, en pantalla baja ni en papel, que repite la
+ * cabecera en cada hoja.
+ *
+ * El filo de debajo lo pinta la cabecera, porque con los bordes fundidos el de
+ * la fila no viaja con ella. Es un borde y no una sombra, para que siga en
+ * colores forzados. Lo enfocado no queda debajo: lo destapa el carril. */
+@container pagina (width >= 40rem) {
+  @media screen and (height >= 30rem) {
+    .marco-tabla[data-cabe] > table > thead { position: sticky; top: var(--alto-barra-aplicacion, 0px); z-index: 2; }
+    .marco-tabla[data-cabe] > table > thead::after {
+      content: ''; position: absolute; inset-inline: 0; bottom: 0;
+      border-bottom: 1px solid var(--color-texto);
+    }
+  }
+}
+
+/* Lo que ocupa una fila entera, al ancho del carril y no de la tabla, para que
+ * no se desplace con ella. Descuenta 1,75rem de cada lado; `100cqw` es el
+ * carril, contenedor por `accion-fija` o por ir en fichas. */
+@utility ancho-del-carril {
+  position: sticky;
+  left: 1.75rem;
+  width: calc(100cqw - 3.5rem);
+}
+
+/* La celda que dice por qué una tabla no tiene ninguna fila (su `@empty`). */
+td[data-sin-filas] {
+  @apply text-center text-pequeno text-texto-suave italic;
+}
+
+/* El rótulo encima de un campo, sin versales («Nombre del comicio»). */
+@utility rotulo-campo {
+  @apply block mb-1.5 text-pequeno font-semibold text-texto;
+}
+
+/* Y lo que va debajo, en la letra pequeña del rótulo y no en la menuda: es lo
+ * que se lee para rellenar o corregir el campo. La nota dice lo que pide o lo
+ * que pasará; el error, lo que le falta. */
+@utility nota-campo {
+  @apply mt-1.5 text-pequeno text-texto-suave;
+}
+@utility error-campo {
+  @apply mt-1.5 text-pequeno font-semibold text-peligro;
+}
+
+/* El campo: la superficie de lo que se escribe o se elige en una lista. Con
+ * `entrada` lleva además su ancho, su texto y su marcador. La letra (`sello` en
+ * un código o una clave, cifras tabulares en `cifras-N`) y el relleno van
+ * aparte.
+ *
+ * Con el puntero encima, el borde se entinta: pasa al gris del texto suave,
+ * como la flecha del desplegable pasa a la tinta. No el apagado ni el de solo
+ * lectura, que no se pueden cambiar, ni el inválido, que dice lo suyo en el
+ * borde. Lo vigila `encima`.
+ *
+ * `aria-invalid` se ve en el borde: color del peligro y doble grosor (el
+ * segundo píxel por dentro, para que nada se mueva), también con el foco. En
+ * colores forzados, sin sombras, lo engruesa el contorno por dentro; con el
+ * foco, el contorno es el anillo, por fuera. Lo vigila `accesible`. */
+@utility campo {
+  @apply bg-superficie border border-borde-control rounded-control disabled:cursor-not-allowed disabled:opacity-60;
+  @variant encima {
+    &:not(:disabled, [readonly], [aria-invalid="true"]) { border-color: var(--color-texto-suave); }
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-peligro);
+    box-shadow: inset 0 0 0 1px var(--color-peligro);
+  }
+  @media (forced-colors: active) {
+    &[aria-invalid="true"] { outline: 1px solid; outline-offset: -2px; }
+  }
+}
+
+/* El texto de ejemplo de una casilla vacía va en la letra de la interfaz: en la
+ * de remate, la de lo que se escribe, se leería como ya escrito. Lo vigila
+ * `legible`. */
+@utility entrada {
+  @apply campo w-full text-texto outline-none transition-colors;
+  &::placeholder { color: var(--color-texto-suave); font-family: var(--font-sans); font-weight: 400; font-style: normal; }
+}
+
+/* El ancho de un campo dice cuánto cabe. `cifras-N` mide N cifras en la letra
+ * del campo, más el relleno (`p-3`), el borde y, con ratón, las flechas de
+ * `cifra` (abajo); la unidad va fuera. Las cifras tabulares de Inter miden un
+ * 2,8 % más que el cero que lee `ch` (0,648 frente a 0,631 de su letra); de
+ * ahí `1.028ch`. Solo declara el ancho, como `w-*`, para ganar a `entrada`, y
+ * que las cifras sean tabulares. El desplegable va a su opción más larga
+ * (`lista`). Lo vigila `legible`. */
+@utility cifras-* {
+  width: calc(--value(integer) * 1.028ch + var(--flechas-de-cifra, 0rem) + 1.5rem + 2px);
+  font-variant-numeric: tabular-nums;
+}
+@media (pointer: fine) {
+  :root { --flechas-de-cifra: 1.5rem; }
+}
+
+/* La caja de texto crece con lo escrito (`field-sizing: content`) desde N
+ * renglones (`renglones-N`, más `p-4` y el borde) hasta el 60 % de la
+ * pantalla. Sin soporte, se queda en N. Lo usan tres cajas: la de la
+ * contribución y la del mensaje, en las que lo vigila `firma`, y la de los
+ * avisos de la casa. */
+@utility renglones-* {
+  field-sizing: content;
+  min-block-size: calc(--value(integer) * 1lh + 2rem + 2px);
+  max-block-size: max(60dvh, calc(--value(integer) * 1lh + 2rem + 2px));
+}
+
+/* El desplegable con una flecha propia (lista.component.ts) en lugar de la
+ * del navegador: en la misma celda, al final de la caja, sin atrapar el clic.
+ * El relleno derecho le deja sitio; sin espacio, se recorta el texto y no la
+ * flecha. El desplegable mide su opción más larga: su ancho gana al `w-full` de
+ * `entrada`. En colores forzados la flecha no lleva color propio: un `<svg>` lo
+ * conservaría, y el gris se perdería sobre el negro del sistema. Lo vigila
+ * `ajustes`.
+ *
+ * La caja con `list` (zona horaria de una convocatoria): la flecha de Chrome
+ * o el botón de Safari son los que abren la lista, así que no se quitan:
+ * quedan invisibles debajo de la propia, que les pasa el clic. Firefox no
+ * dibuja ninguna. */
+@utility lista {
+  display: inline-grid;
+  grid-template-columns: minmax(0, auto);
+  max-width: 100%;
+  & > :is(select, input), & svg { grid-area: 1 / 1; }
+  & > :is(select, input) {
+    min-width: 0;
+    padding-inline-end: 2.25rem;
+  }
+  & > select { appearance: none; cursor: pointer; width: auto; }
+  & > input::-webkit-calendar-picker-indicator {
+    inline-size: 2.25rem;
+    margin-inline-end: -2.25rem;
+    padding: 0;
+    opacity: 0;
+  }
+  & > input::-webkit-list-button {
+    inline-size: 2.25rem;
+    margin-inline-end: -2.25rem;
+    opacity: 0;
+  }
+  & svg {
+    place-self: center end;
+    margin-inline-end: 0.75rem;
+    pointer-events: none;
+  }
+  @media (forced-colors: none) {
+    & svg {
+      color: var(--color-texto-suave);
+      transition: color var(--paso-breve) var(--curva);
+    }
+    @variant encima { &:not(:has(> :disabled)) svg { color: var(--color-texto); } }
+  }
+  &:has(> :disabled) svg { opacity: 0.6; }
+}
+
+/* El campo de cifras con flechas propias (cifra.component.ts). Las del
+ * navegador se quitan (en Firefox, con `appearance: textfield`). Con el puntero
+ * encima, cada mitad se hunde hasta un píxel del borde, para no tapar el
+ * segundo píxel de `campo` inválido; es relleno y no borde transparente, que
+ * los colores forzados pintan. Solo con ratón, en el sitio que guarda
+ * `cifras-N`. El gris va en cada mitad y el ángulo lo hereda, para que en
+ * colores forzados tome el del sistema. Las flechas son del campo: con el
+ * puntero sobre ellas, su borde se entinta como sobre lo escrito (`campo`).
+ *
+ * La celda no encoge por debajo del campo, que es de ancho fijo: si encogiera,
+ * el campo se metería bajo lo de al lado con su borde y su anillo. Lo vigila
+ * `ajustes`. */
+@utility cifra {
+  display: inline-grid;
+  grid-template-columns: auto;
+  flex-shrink: 0;
+  max-width: 100%;
+  & > input, & > [data-pasos] { grid-area: 1 / 1; }
+  & > input { min-width: 0; appearance: textfield; }
+  & > input::-webkit-inner-spin-button, & > input::-webkit-outer-spin-button { display: none; }
+  & > [data-pasos] { display: none; }
+  @media (pointer: fine) {
+    & > input { padding-inline-end: calc(0.75rem + var(--flechas-de-cifra)); }
+    & > [data-pasos] {
+      display: flex;
+      flex-direction: column;
+      place-self: stretch end;
+      inline-size: var(--flechas-de-cifra);
+      margin: 1px;
+    }
+  }
+  & [data-paso] {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 1px;
+    background-clip: content-box;
+    cursor: pointer;
+    color: var(--color-texto-suave);
+    transition: color var(--paso-breve) var(--curva), background-color var(--paso-breve) var(--curva);
+    &:first-child { border-start-end-radius: calc(var(--radius-control) - 1px); }
+    &:last-child { border-end-end-radius: calc(var(--radius-control) - 1px); }
+    @variant encima { color: var(--color-texto); background-color: var(--color-superficie-hundida); }
+  }
+  @variant encima {
+    & > input:not(:disabled, [readonly], [aria-invalid="true"]) { border-color: var(--color-texto-suave); }
+  }
+  &:has(> :disabled) > [data-pasos] { opacity: 0.6; pointer-events: none; }
+}
+
+/* Con el dedo, ningún campo por debajo de 16 px: iPhone y iPad amplían la
+ * página al enfocarlo y la dejan ampliada. `micro` y `pequeno` pasan a la
+ * letra del cuerpo. Va en la capa `base`, para que gane la utilidad de un
+ * campo mayor (el código personal). Lo vigila `movil`. Y ninguno por
+ * debajo de 44 px de alto (`dedo`): si no, el rol de una fila de los permisos
+ * mediría 30. */
+@layer base {
+  @media (pointer: coarse) {
+    :is(input:not([type=checkbox], [type=radio], [type=file], [type=range], [type=color]), select, textarea) {
+      --text-micro: 1rem;
+      --text-pequeno: 1rem;
+      font-size: max(1em, 1rem);
+      min-height: var(--spacing-diana);
+    }
+  }
+}
+
+/* Dos toques seguidos en lo que se pulsa son dos pulsaciones, y no el gesto con
+ * que Safari amplía la página en el iPhone: los botones que mueven el día se
+ * pulsan deprisa. Con dos dedos se amplía igual. Lo comprueba `dedo`. */
+@layer base {
+  a, button, label, summary, select, [data-duelo] { touch-action: manipulation; }
+}
+
+/* Lo que no cabe en un campo acaba en puntos suspensivos y no cortado a media
+ * palabra. Al escribir, el campo se desplaza como siempre. */
+@layer base {
+  input, select { text-overflow: ellipsis; }
+}
+
+/* La casilla nativa, en el acento (el azul del navegador, en la tinta, sale
+ * casi blanco) y a la medida de su letra, centrada en el primer renglón: el
+ * navegador la dibuja de 13 px con cualquier letra. Sin encoger junto a un
+ * rótulo de varios renglones. Lo vigila `ajustes`. */
+@layer base {
+  input[type=checkbox] {
+    flex-shrink: 0;
+    width: 1.125em;
+    height: 1.125em;
+    margin-block: calc((1lh - 1.125em) / 2);
+    accent-color: var(--color-acento);
+  }
+}
+
+/* El botón (`zvBoton`, boton.directive.ts), sin versales.
+ *
+ * Desactivado (`disabled`) y apagado sin soltar el foco (`aria-disabled`) se
+ * ven igual: al 60 %, como un campo apagado o un enlace. El acto principal
+ * apagado, además, no se rellena: va en su contorno, como el secundario, y se
+ * rellena de tinta en cuanto se puede hacer. Relleno al 60 % sería una losa
+ * gris que pesaría más que lo que la rodea; el motivo va a su lado
+ * (`app-por-revisar`).
+ *
+ * El rótulo parte renglón antes que salirse, en renglones parejos, sin dejar
+ * sola la última palabra. Quien no deba encoger lleva `shrink-0`.
+ *
+ * Variantes y altos van sin `@apply`: con él, el detector de `compila` (el de
+ * lo que ya tiene nombre) tomaría por uno de ellos cualquier enlace con esas
+ * clases.
+ *
+ * El alto lo da su tamaño (`--alto-del-boton`), y de él salen su alto mínimo
+ * y su relleno de arriba y abajo: el que deja un renglón en medio de ese alto,
+ * menos el borde. Así el rótulo que se parte en dos guarda el mismo aire que el
+ * de uno. Quien rebaja el alto (la barra de guardar en pantalla baja) rebaja la
+ * variable, y el relleno lo sigue. */
+@utility boton {
+  @apply inline-flex items-center justify-center gap-2 rounded-control border border-transparent font-semibold text-pequeno text-center select-none cursor-pointer transition-colors disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60;
+  text-wrap-style: balance;
+  min-height: var(--alto-del-boton);
+  padding-block: calc((var(--alto-del-boton) - 1lh) / 2 - 1px);
+}
+
+@utility boton-primario {
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+  @variant encima { &:not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in oklab, var(--color-primario) 88%, var(--color-fondo)); } }
+  &:is(:disabled, [aria-disabled="true"]) { background-color: var(--color-superficie); border-color: var(--color-borde-control); color: var(--color-texto); }
+}
+
+@utility boton-secundario {
+  background-color: var(--color-superficie);
+  border-color: var(--color-borde-control);
+  color: var(--color-texto);
+  @variant encima { &:not(:disabled, [aria-disabled="true"]) { background-color: var(--color-superficie-hundida); } }
+}
+
+@utility boton-sutil {
+  color: var(--color-texto);
+  @variant encima { &:not(:disabled, [aria-disabled="true"]) { background-color: var(--color-superficie-hundida); } }
+}
+
+@utility boton-peligro {
+  background-color: var(--color-peligro);
+  color: var(--color-sobre-primario);
+  @variant encima { &:not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in oklab, var(--color-peligro) 88%, var(--color-fondo)); } }
+}
+
+/* El de 36 es para el ratón: con el dedo mide 44, con su relleno de siempre. El
+ * de los lados va en una variable porque también lo usa `a-ras`. */
+@utility boton-36 {
+  --alto-del-boton: 2.25rem; --relleno-del-boton: 0.75rem; padding-inline: var(--relleno-del-boton);
+  @variant dedo { --alto-del-boton: var(--spacing-diana); }
+}
+@utility boton-44 { --alto-del-boton: 2.75rem; --relleno-del-boton: 1rem; padding-inline: var(--relleno-del-boton); }
+/* El acto de una pantalla va solo y con mucho relleno: si no le cabe ni su
+ * palabra más larga, se parte dentro de ella en vez de salirse de su caja y
+ * desplazar la página. */
+@utility boton-52 { --alto-del-boton: 3.25rem; --relleno-del-boton: 1.5rem; padding-inline: var(--relleno-del-boton); font-size: var(--text-base); line-height: var(--text-base--line-height); overflow-wrap: anywhere; }
+
+/* El botón sin caja (sutil) que va solo al principio de su renglón lleva lo
+ * que se ve de él, su texto o su flecha, a ras de la columna, como lo de
+ * encima: se mete en el margen lo que miden su relleno y su borde, que no se
+ * ve. Con el relleno solo («-ml-4»), quedaría 1 px adentro. */
+@utility a-ras { margin-inline-start: calc(-1 * var(--relleno-del-boton) - 1px); }
+
+/* El botón de un solo signo, sin rótulo a la vista: cuadrado, tan ancho como
+ * alto, con el signo en medio. Con el relleno de un botón con rótulo sería un
+ * rectángulo de 40 a 46 px de ancho por 36 de alto: al pasar por encima, una
+ * losa apaisada, y su signo quedaría más lejos del acto de al lado. Las dos
+ * clases juntas (`.boton-signo.boton`) ganan al relleno de su tamaño, vaya este
+ * donde vaya en la hoja. Junto a su acto no encoge (`con-aspa`), ni el aspa de
+ * una hoja; la calculadora sí deja estrechar los suyos con la letra muy grande,
+ * antes que salirse de su recuadro. */
+@utility boton-signo {
+  width: var(--alto-del-boton);
+  &.boton { padding-inline: 0; }
+}
+
+/* Lo que va dentro de un campo (la cruz que vacía un buscador) no crece con
+ * el dedo: de 44 en un campo de 50, tocaría sus bordes. Se queda en 36 y
+ * llega a los 44 con su `diana`, por fuera, en el relleno que el campo le
+ * guarda. Lo vigilan `ajustes` y `dedo`. */
+@utility dentro-del-campo {
+  @variant dedo { &.boton { --alto-del-boton: 2.25rem; } }
+}
+
+/* Un acto y la cruz que desiste de él («Declinar») van juntos, a
+ * 6 px, y no parten renglón entre ellos. Si el par no cabe, se parte el rótulo
+ * del acto y, si no cabe ni su palabra más larga, dentro de ella, como el
+ * acto de una pantalla. La cruz no encoge: sola, debajo del acto, no se vería
+ * de qué desiste. En fichas, la regla que deja partir renglón a la acción de
+ * una fila no lo toca (más arriba). */
+@utility con-aspa {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 0.375rem; overflow-wrap: anywhere;
+  & > .boton-signo { flex-shrink: 0; }
+}
+
+/* Un campo con su acto al lado, en una celda de la cola de cotejo (el vínculo
+ * que se coteja, el motivo de declinar). Lo que dice el campo va a su ancho: en
+ * un renglón pasaría del borde de la tabla. Las columnas las pone cada uno, la
+ * del campo de ancho fijo, porque con un mínimo de cero la encogería la
+ * tabla. Abierto, se trae entero a la vista (`enfocarEntero`), con su aire. */
+@utility campo-con-acto {
+  @apply grid gap-x-1.5 scroll-mb-4;
+  & > :is(label, input), & p { grid-column: 1; text-align: start; white-space: normal; }
+  & > .con-aspa { grid-area: 2 / 2; }
+}
+
+/* Lo que sigue a un texto en su renglón sin ser parte de él (una acción, como
+ * «Corregir» tras el vínculo; una marca, como «Tú» tras el nombre) se aparta
+ * con un espacio, y no con un margen. Si baja de renglón, el espacio se queda
+ * al final del de arriba y lo de abajo va a ras, como lo de encima; un margen
+ * bajaría con ello y lo sangraría (8 px «Corregir»; 6, «Tú» y «Cotejar»). Es
+ * algo más ancho que el de entre palabras, para no leerse con ellas: con la
+ * letra de fábrica, los 6 px del margen. Va solo en su elemento,
+ * `<span class="aparte">&ngsp;</span>`, porque Angular quita el espacio que
+ * hay entre dos elementos; la marca («Tú») lo lleva dentro. En el texto
+ * corrido, lo que se pulsa («Por qué», «Repetir el duelo») va a un espacio
+ * corriente, como una palabra más. */
+@utility aparte { word-spacing: 0.125rem; }
+
+/* Lo que lleva un icono delante en un renglón de texto («En orden» con su
+ * visto) va en la línea base de su texto, como lo de su lado. Una caja flexible
+ * en línea toma la de lo primero que lleva, si nada se alinea por ella, y un
+ * icono no tiene: se le da su borde de abajo. Con todo centrado, el texto
+ * subiría 3 px sobre la de su renglón, y el punto de la chapa en curso la
+ * bajaría 1. Aquí lo que se alinea es el texto, y el icono va centrado junto a
+ * él. Sin alto mínimo, que llevaría el texto arriba (el de «Por qué» es de
+ * relleno), y con el icono no más alto que su renglón. Lo mide `enteras`. */
+@utility icono-delante {
+  @apply inline-flex items-baseline;
+  & > app-icono > svg, &::before { align-self: center; }
+}
+
+/* Apartar de la vista sin quitárselo al lector de pantalla, como `sr-only`
+ * pero sin tocar márgenes, relleno ni borde: es para las reglas que esconden
+ * algo según el sitio, y cada una conserva lo suyo. */
+@utility apartado {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Enlaces, y botones que se leen como uno («Descartarlo»). `enlace`, en el
+ * texto; `enlace-limpio`, en listas de destinos.
+ *
+ * Un botón es una caja: el signo que lo sigue va con él en un
+ * `whitespace-nowrap`, o podría bajar solo de renglón. */
+@utility enlace {
+  @apply underline underline-offset-2 cursor-pointer;
+  text-decoration-thickness: 1px;
+  @variant encima { text-decoration-thickness: 2px; }
+  &[aria-disabled="true"] { @apply no-underline opacity-60 cursor-not-allowed; }
+}
+@utility enlace-limpio {
+  @apply underline-offset-2 cursor-pointer;
+  @variant encima { text-decoration-line: underline; }
+  @media (prefers-contrast: more) { text-decoration-line: underline; }
+}
+
+/* Un enlace secundario («Centro de ayuda», la miga de un manual). Con más
+ * contraste, el gris suave casi iguala al texto: se subraya. */
+@utility enlace-suave {
+  color: var(--color-texto-suave);
+  transition: color var(--paso-breve) var(--curva);
+  @variant encima { color: var(--color-texto); }
+  @media (prefers-contrast: more) { text-decoration-line: underline; text-underline-offset: 2px; }
+}
+
+/* La diana: lo que se pulsa sin caja y va suelto (un enlace en su renglón, la
+ * nota «Por qué», la ficha de un número, la marca) crece con el dedo hasta los
+ * 44 × 44 px por fuera, sin que se mueva nada. Es un seudoelemento vacío,
+ * centrado en él y de 44 de alto y de ancho, o de lo suyo si mide más (`min`:
+ * cada borde sale la mitad de lo que le falta). En la pista va delante
+ * (`::before`), porque el de detrás es su globo. Solo para lo que está a 44 px
+ * de sus vecinos: más cerca, la diana del siguiente taparía la del anterior, y
+ * entonces se espacia la lista. Estirada entre sus bordes (`stretch`): lo que
+ * lleva un icono delante centra su `::before`, y un seudoelemento vacío y
+ * centrado no mide nada. */
+@utility diana {
+  @variant dedo {
+    position: relative;
+    &:not(.pista)::after, &.pista::before {
+      content: ""; position: absolute;
+      inset: min(0px, calc((100% - var(--spacing-diana)) / 2));
+      place-self: stretch;
+    }
+  }
+}
+
+/* La flecha de lo que lleva a otro sitio: un icono, nunca el carácter, que el
+ * lector de pantalla leería («flecha derecha»). Se mueve hacia donde apunta al
+ * pasar, pulsar o enfocar su control. `hacia-atras`, la de volver;
+ * `hacia-abajo`, la que lleva más abajo en la misma pantalla; `hacia-fuera`,
+ * la que abre otra pestaña. */
+@utility flecha {
+  flex-shrink: 0;
+  transition: translate var(--paso-breve) var(--curva), color var(--paso-breve) var(--curva);
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) { :is(a, button):hover:not(:disabled, [aria-disabled="true"]) & { translate: var(--hacia, 0.25rem 0); } }
+    :is(a, button):active:not(:disabled, [aria-disabled="true"]) & { translate: var(--hacia, 0.25rem 0); }
+    :is(a, button):focus-visible & { translate: var(--hacia, 0.25rem 0); }
+  }
+}
+@utility hacia-atras { --hacia: -0.25rem 0; }
+@utility hacia-abajo { --hacia: 0 0.25rem; }
+@utility hacia-fuera { --hacia: 0.1875rem -0.1875rem; }
+
+/* Una entrada de un Inicio (entrada.component.ts), en su lista de filas
+ * separadas: la primera sube hasta el epígrafe y la última cierra con su aire.
+ * Se pulsa entera: el enlace de su título la cubre (`entrada-enlace`), que al
+ * pasar o al apretar se subraya y da el paso de su flecha. Su «Por qué» queda
+ * encima y se pulsa aparte: sobre él, el título no se subraya. */
+@utility acceso {
+  @apply relative flex items-start gap-3 py-4 first:pt-0 last:pb-0;
+  & > div > app-desplegable { position: relative; width: fit-content; max-width: 100%; }
+}
+/* El subrayado de lo que se subraya al pasar o al apretar: de un píxel, y
+ * separado del texto lo justo para no pisar los rasgos que bajan. Cuándo sale
+ * lo dice cada pieza, con `text-decoration-line`: el atajo `text-decoration`
+ * devolvería el grosor al de la letra. */
+@utility subrayado-fino {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+@utility entrada-enlace {
+  &::after { content: ""; position: absolute; inset: 0; }
+  @apply subrayado-fino;
+  @media (hover: hover) { .acceso:not(:has(app-desplegable:hover)):hover & { text-decoration-line: underline; } }
+  .acceso:not(:has(app-desplegable:active)):active & { text-decoration-line: underline; }
+}
+
+/* Lo que toca hacer ahora (ahora.component.ts), bajo la cabecera de Inicio.
+ * Con un acto pendiente (`data-acto`) es la única caja de la pantalla: una
+ * hoja de la superficie, de esquinas vivas, que abre con un filete grueso del
+ * acento, como las secciones abren con el del texto. Es un borde y no una
+ * sombra: en colores forzados sigue ahí, con la caja. Sin acto no hay caja:
+ * «Ahora» es un renglón, y «Las casas», del Técnico, una sección más. */
+@utility ahora {
+  position: relative;
+  &[data-acto] {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-top: 3px solid var(--color-acento);
+    padding: 1.25rem;
+    @variant sm { padding: 1.5rem; }
+    /* El punto de lo que está en curso, delante de su epígrafe. */
+    & > .epigrafe::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 9999px; background-color: var(--color-acento); }
+  }
+}
+
+/* El filete que abre cada sección, como las de un documento. Lo que va dentro se
+ * separa con filetes finos. */
+@utility filete {
+  @apply border-t border-texto pt-4;
+}
+
+/* El interruptor (interruptor.component.ts). Su `::after` cubre la fila
+ * (`relative`), que se pulsa entera. Con el puntero en ella, el carril responde
+ * como sus parientes: apagado, se entinta como el borde de un campo; encendido,
+ * se acerca un punto a la página, como el acto macizo. Lo vigila `encima`. */
+@utility interruptor {
+  @apply inline-flex h-7 w-12 shrink-0 mt-0.5 items-center rounded-full cursor-pointer;
+  background-color: var(--color-borde-control);
+  & > span { @apply h-5 w-5 rounded-full shadow-1; background-color: var(--color-superficie); transform: translateX(0.25rem); }
+  &[aria-checked="true"] { background-color: var(--color-acento); }
+  &[aria-checked="true"] > span { transform: translateX(1.5rem); }
+  @variant encima {
+    &:not(:disabled, [aria-disabled="true"]) { background-color: var(--color-texto-suave); }
+    &[aria-checked="true"]:not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in oklab, var(--color-acento) 88%, var(--color-fondo)); }
+  }
+  &::after { content: ""; position: absolute; inset: 0; }
+}
+@utility interruptor-animado {
+  transition: background-color var(--paso-medio) var(--curva);
+  & > span { transition: transform var(--paso-medio) var(--curva); }
+}
+
+/* El recuadro de un aviso (recuadro.component.ts). El de la DEMO, con su marca
+ * y contorno a trazos. La marca va en la letra de la interfaz: en la
+ * monoespaciada, la del sello se descargaría en todas las pantallas. Y en la
+ * línea base de su frase, aquí y en una nota: por arriba, su aire la bajaría
+ * 4 px. Lo mide `enteras`. */
+@utility recuadro {
+  @apply flex flex-wrap items-start gap-3 rounded-tarjeta border p-4 text-pequeno;
+}
+@utility recuadro-info { background-color: var(--color-info-fondo); border-color: var(--color-info-borde); color: var(--color-info); }
+@utility recuadro-aviso { background-color: var(--color-aviso-fondo); border-color: var(--color-aviso-borde); color: var(--color-aviso); }
+@utility recuadro-peligro { background-color: var(--color-peligro-fondo); border-color: var(--color-peligro-borde); color: var(--color-peligro); }
+@utility recuadro-demo { align-items: baseline; background-color: var(--color-demo-fondo); border-color: var(--color-demo-borde); border-style: dashed; color: var(--color-demo); }
+@utility recuadro-marca {
+  @apply shrink-0 rounded-control px-1.5 py-px text-micro font-semibold;
+  letter-spacing: 0.06em;
+  border: 1px dashed var(--color-demo-borde);
+}
+/* Una nota de la DEMO en un renglón suelto: la marca y, a su derecha, el texto.
+ * Si a su lado le quedan menos de 10rem (una veintena de letras), el texto pasa
+ * bajo la marca y toma el ancho entero, en vez de ir a una palabra por renglón.
+ * Lo mismo hace el texto de `recuadro` junto a su marca o su icono
+ * (recuadro.component.ts). El texto va a la medida de lectura de su propia
+ * letra, la pequeña, sin contar la marca: sin caja que lo estreche, a lo ancho
+ * de un párrafo del cuerpo iría a más letras por renglón que él. */
+@utility nota-demo {
+  @apply flex flex-wrap items-baseline gap-x-2 gap-y-1 text-micro text-demo;
+  & > :not(.recuadro-marca) { flex: 1 1 10rem; min-width: 0; max-width: var(--container-lectura); }
+}
+
+/* El desplegable (desplegable.component.ts). */
+@utility desplegable {
+  @apply inline-flex items-center gap-1.5 min-h-11 text-pequeno font-semibold text-left cursor-pointer;
+  color: var(--color-acento);
+  @apply subrayado-fino;
+  @variant encima { text-decoration-line: underline; }
+}
+/* Lo que elige qué se ve de una tabla, encima de ella: la búsqueda, los filtros
+ * y el atajo a lo propio, en renglones y sin caja, que es del sello. */
+@utility vista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* El título que se despliega (como-se-hace.component.ts): el botón va dentro
+ * del título, con su letra y su color. */
+@utility desplegable-titulo {
+  @apply inline-flex items-center gap-1.5 min-h-11 text-left cursor-pointer;
+  @apply subrayado-fino;
+  @variant encima { text-decoration-line: underline; }
+}
+@utility desplegable-panel {
+  @apply mt-1 p-4 sm:p-5 rounded-tarjeta border border-borde bg-superficie-hundida lienzo-hundido text-pequeno text-texto-suave;
+}
+
+/* La nota: «Por qué», de 24 px de alto, como los enlaces del índice en texto,
+ * y no de los 44 del desplegable, que alargarían los ajustes (con el dedo,
+ * los 44 se los da su `diana`, por fuera); abierta, su texto en gris bajo el
+ * rótulo y sin caja. Su ángulo va delante y el rótulo, en la línea base del
+ * renglón (`icono-delante`): el alto, de relleno, 2 px arriba y abajo del
+ * suyo. Dónde se ve lo decide el final de esta hoja, junto a las reglas del
+ * papel. */
+@utility desplegable-nota {
+  @apply icono-delante diana gap-1 py-0.5 text-pequeno font-semibold text-left cursor-pointer;
+  color: var(--color-acento);
+  @apply subrayado-fino;
+  @variant encima { text-decoration-line: underline; }
+}
+@utility nota-panel {
+  @apply mt-1 pl-5 max-w-lectura text-pequeno text-texto-suave space-y-2;
+}
+
+/* La ventana modal (dialogo.directive.ts): el `<dialog>` cubre la pantalla sin
+ * fondo, y la tarjeta va centrada cuando cabe, con 1 rem de hueco o el de la
+ * zona segura. Detrás, el velo. */
+@utility dialogo {
+  @apply fixed inset-0 z-50 w-full h-full max-w-none max-h-none bg-transparent flex-col items-center overflow-y-auto overscroll-contain;
+  padding: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px))
+    max(1rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+  &[open] { display: flex; }
+  &::backdrop { background-color: var(--color-velo); backdrop-filter: blur(4px); }
+}
+@utility dialogo-tarjeta {
+  @apply relative my-auto shrink-0 w-full bg-superficie text-texto rounded-dialogo shadow-2 border border-borde;
+}
+/* El aspa que cierra una hoja se mete en su relleno lo justo para que el trazo
+ * quede a ras del texto. */
+@utility aspa {
+  @apply boton-signo shrink-0 -mr-2;
+}
+
+/* La pestaña en casilla (pestanas.component.ts), para los grupos que se
+ * eligen dentro de una vista, uno de varios. La actual (`aria-current`) o la
+ * puesta (`aria-pressed`) va recuadrada y no maciza: la tinta maciza es del acto
+ * de la pantalla, y un rectángulo macizo se tomaría por su botón. El recuadro es
+ * una sombra hacia dentro, que no ocupa: al cambiar de pestaña nada se mueve.
+ * Sin contorno la que no está puesta: con él sería un filtro suelto (`filtro`),
+ * que se pone y se quita, y no se elige entre otros.
+ *
+ * De una pieza: la fila parte renglón entre pestañas; salvo la que no cabe ni
+ * sola, que se parte en el ancho de la fila (`100cqi`: la fila es su
+ * contenedor). Entera, su texto y su anillo se saldrían de la vista. De 36 px
+ * de alto, y de 44 con el dedo: la fila recorta por arriba y por abajo lo que
+ * sale de ella, y una diana que saliera quedaría cortada. */
+@utility pestana {
+  @apply inline-flex items-center justify-center min-h-9 px-3.5 rounded-control text-pequeno font-medium text-center cursor-pointer transition-colors;
+  @variant dedo { min-height: var(--spacing-diana); }
+  max-width: 100cqi;
+  text-wrap: balance;
+  color: var(--color-texto-suave);
+  @variant encima { color: var(--color-texto); background-color: var(--color-superficie-hundida); }
+  &[aria-current="page"], &[aria-pressed="true"] {
+    background-color: var(--color-superficie); color: var(--color-texto);
+    box-shadow: inset 0 0 0 1px var(--color-texto);
+  }
+}
+
+/* La pestaña en raya, para las vistas de una pantalla y los documentos de
+ * Transparencia. Se parte, como la otra, solo si no cabe ni sola. */
+@utility pestana-raya {
+  @apply relative inline-flex items-center min-h-11 text-pequeno font-medium cursor-pointer transition-colors;
+  @variant dedo { min-width: var(--spacing-diana); justify-content: center; }
+  max-width: 100cqi;
+  text-wrap: balance;
+  color: var(--color-texto-suave);
+  @variant encima { color: var(--color-texto); }
+  &[aria-current="page"] { color: var(--color-texto); }
+  &[aria-current="page"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background-color: var(--color-primario);
+  }
+}
+
+/* Un filtro que se pone y se quita. Si está puesto (`aria-pressed`), el
+ * contorno se dobla hacia dentro, para que nada se mueva. Como la pestaña en
+ * casilla, no va macizo: se tomaría por el botón de la pantalla.
+ *
+ * Va en filas que parten renglón; el que no cabe ni solo en el suyo se parte
+ * dentro de su palabra (`anywhere`, que cuenta en su ancho), para no desplazar
+ * la página. */
+@utility filtro {
+  @apply inline-flex items-center gap-1 min-h-9 px-3 rounded-control border text-pequeno font-semibold cursor-pointer transition-colors;
+  @variant dedo { min-height: var(--spacing-diana); }
+  overflow-wrap: anywhere;
+  background-color: var(--color-superficie);
+  border-color: var(--color-borde-control);
+  color: var(--color-texto-suave);
+  @variant encima { color: var(--color-texto); border-color: var(--color-texto-suave); }
+  &[aria-pressed="true"] {
+    background-color: var(--color-superficie-hundida); border-color: var(--color-texto); color: var(--color-texto);
+    box-shadow: inset 0 0 0 1px var(--color-texto);
+  }
+}
+
+/* La medida del armazón (`marco`): la de la barra, centrada, con aire a los
+ * lados, para que todo arranque donde la marca. Con `viewport-fit=cover`
+ * (index.html), el aire es el de la zona segura si es mayor, para no meterse
+ * bajo la muesca. `--aire-izquierdo` y `--aire-derecho` quedan para lo de
+ * dentro que se salga a ellos. */
+@utility marco {
+  @apply mx-auto w-full max-w-armazon;
+  --aire-del-marco: 1rem;
+  @variant sm { --aire-del-marco: 1.5rem; }
+  @variant lg { --aire-del-marco: 2rem; }
+  --aire-izquierdo: max(var(--aire-del-marco), env(safe-area-inset-left, 0px));
+  --aire-derecho: max(var(--aire-del-marco), env(safe-area-inset-right, 0px));
+  padding-left: var(--aire-izquierdo);
+  padding-right: var(--aire-derecho);
+}
+
+/* La raíz de una pantalla: se posa en el fondo, la página (la superficie es lo
+ * que se apoya en ella), y llena en columna lo que deja el armazón, con su
+ * cuerpo y el pie. La letra y su color los hereda del cuerpo de la página
+ * (`index.html`). La puerta no la usa: va sobre su escenario. */
+@utility pantalla {
+  @apply flex-1 flex flex-col bg-fondo;
+}
+
+/* El cuerpo de una pantalla, a su medida: crece hasta el pie, con aire arriba y
+ * abajo. El de las dos lecturas (el manifiesto y la metodología), con más. */
+@utility cuerpo-pantalla {
+  @apply flex-grow marco py-8 sm:py-10;
+}
+@utility cuerpo-lectura {
+  @apply flex-grow marco pt-10 pb-16 sm:pt-16 sm:pb-24;
+}
+
+/* A sangre: dentro de la medida (`marco`), el fondo llega a los bordes y el
+ * contenido queda a plomo con lo demás (la barra que confirma el voto, en el
+ * teléfono). Fuera de ella no hace nada. */
+@utility a-sangre {
+  margin-left: calc(-1 * var(--aire-izquierdo, 0px));
+  margin-right: calc(-1 * var(--aire-derecho, 0px));
+  padding-left: var(--aire-izquierdo, 0px);
+  padding-right: var(--aire-derecho, 0px);
+}
+
+/* Lo fijo a lo ancho (avisos de abajo, burbuja): a 1 rem de cada lado, o la
+ * zona segura si es más. */
+@utility entre-bordes {
+  left: max(1rem, env(safe-area-inset-left, 0px));
+  right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* Un destino de la barra de escritorio. Bajo el actual (`aria-current`), el
+ * filete que la cierra engorda: una raya del primario, que lo cubre. */
+@utility destino {
+  @apply relative inline-flex items-center h-14 px-2.5 text-pequeno font-medium whitespace-nowrap transition-colors;
+  color: var(--color-texto-suave);
+  @variant encima { color: var(--color-texto); }
+  &[aria-current="page"] { color: var(--color-texto); }
+  &[aria-current="page"]::after {
+    content: ""; position: absolute; inset-inline: 0.625rem; bottom: -1px; height: 3px;
+    background-color: var(--color-primario);
+  }
+}
+
+/* Alto de la navegación del teléfono (3rem en pantalla baja); de aquí sale
+ * `--reserva-abajo`, que pone el armazón. */
+:root {
+  --alto-navegacion: 4rem;
+  @variant baja { --alto-navegacion: 3rem; }
+}
+
+/* Cada destino de esa navegación es una parte de la barra, y las partes son
+ * iguales en cuanto caben los rótulos. Si uno no cabe en la suya, su casilla
+ * mide lo que pide y las demás se reparten el resto a partes iguales: crecen
+ * desde cero (`flex: 1 1 0`) sin bajar de lo suyo. Así los iconos van a
+ * intervalos iguales, y no según sus rótulos (`casillas`).
+ *
+ * La casilla es una rejilla de tres columnas, aire, lo suyo y aire; de pie, el
+ * icono va sobre el rótulo y, en pantalla baja, con el rótulo al lado. El aire
+ * se lleva lo que sobra, y 6 px como poco por lado. El enlace la recorre
+ * entera con una subrejilla (`destino-inferior`): lo suyo queda en el centro,
+ * y se pulsa en toda la casilla, sin franjas muertas entre un destino y otro.
+ * La cuenta del buzón va en la celda del icono, y así queda en su esquina, de
+ * pie y tumbada; fuera del enlace, que ya la lleva en su nombre. */
+.navegacion-inferior > li {
+  --aire: 0.375rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(var(--aire), 1fr) minmax(var(--minimo, 0px), auto) minmax(var(--aire), 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas: ". . ." ". sobre ." ". rotulo ." ". . .";
+  flex: 1 1 0;
+  min-width: max-content;
+  @variant baja {
+    grid-template-columns: minmax(var(--aire), 1fr) minmax(var(--minimo, 0px), auto) auto minmax(var(--aire), 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    grid-template-areas: ". . . ." ". sobre rotulo ." ". . . .";
+  }
+}
+
+/* El enlace de un destino, sobre su casilla entera. El icono guarda su caja,
+ * que da su alto a lo de dentro. Sobre el actual (o «Más», si lo mirado está
+ * dentro), el filete de la navegación engorda como el de la barra de arriba. */
+@utility destino-inferior {
+  @apply relative grid text-micro whitespace-nowrap cursor-pointer transition-colors;
+  grid-area: 1 / 1 / -1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  color: var(--color-texto-suave);
+  & .destino-icono { @apply flex items-center justify-center w-10 h-7; grid-area: sobre; justify-self: center; }
+  & .destino-rotulo { grid-area: rotulo; place-self: center; margin-top: 0.25rem; }
+  @variant encima { color: var(--color-texto); }
+  &:is([aria-current="page"], [data-actual]) { color: var(--color-texto); }
+  &:is([aria-current="page"], [data-actual])::before {
+    content: ""; position: absolute; inset-inline: 0.375rem; top: -1px; height: 3px;
+    background-color: var(--color-primario);
+  }
+  @variant baja {
+    & .destino-rotulo { justify-self: start; margin-top: 0; margin-inline-start: 0.5rem; }
+  }
+}
+
+/* La cuenta del buzón, en la esquina del sobre; tumbada, más arriba y más a la
+ * izquierda, para no tocar el rótulo, que va al lado. */
+.navegacion-inferior [data-insignia-nuevos] {
+  position: absolute;
+  grid-area: sobre;
+  top: -0.125rem;
+  left: calc(50% + 0.5rem);
+  @variant baja { top: -0.5rem; left: calc(50% + 0.125rem); }
+}
+
+/* Cuando no caben los cinco rótulos, la fila cede por pasos:
+ *
+ *   · solo se ve el del destino en curso (los demás siguen para el lector de
+ *     pantalla);
+ *   · si ni así, ninguno, y las casillas pierden su aire;
+ *   · si no caben ni sin rótulos (a 320 px con la letra del navegador a
+ *     24 px, cinco casillas de 2,75rem piden 330 px), bajan de su mínimo, y la
+ *     caja del icono no pasa de su casilla. A 320 px, las cinco siguen midiendo
+ *     más de 44 px.
+ *
+ * Lo decide la navegación midiendo (`data-reparto`,
+ * navegacion-inferior.component.ts), porque depende del rol y de la letra: un
+ * corte fijo no lo acierta. */
+.navegacion-inferior[data-reparto="apretado"] .destino-inferior:not([aria-current="page"], [data-actual]) .destino-rotulo,
+.navegacion-inferior:is([data-reparto="sin-rotulos"], [data-reparto="justo"]) .destino-inferior .destino-rotulo {
+  @apply apartado;
+}
+.navegacion-inferior[data-reparto="sin-rotulos"] > li { --aire: 0px; --minimo: var(--spacing-diana); }
+.navegacion-inferior[data-reparto="justo"] {
+  & > li { --aire: 0px; min-width: 0; }
+  & .destino-inferior { min-width: 0; }
+  & .destino-icono { max-width: 100%; }
+}
+
+/* En los teléfonos más estrechos la chapa de la DEMO dice solo «DEMO»: el día
+ * no cabe junto a la marca y el avatar. El día sigue para el lector de
+ * pantalla, y lo dice la hoja que la chapa abre.
+ *
+ * Se mide la barra (contenedor) en rem, que ahí crece con la letra; una
+ * consulta de pantalla no cuenta la letra muy grande. 20,5rem es el interior
+ * de una barra de 360 px con la letra de fábrica. */
+@container barra (width < 20.5rem) {
+  .chapa-dia { @apply apartado; }
+}
+
+/* En el teléfono, el rol va junto a las iniciales si le cabe a la barra
+ * (barra-aplicacion.component.ts): para hacerle sitio, la chapa calla el día
+ * como en los teléfonos más estrechos (`data-sin-dia`); si ni así cabe, el rol
+ * se queda en el nombre del botón y en el menú (`data-sin-rol`). */
+[data-barra][data-sin-dia] .chapa-dia { @apply apartado; }
+@media (width < 40rem) {
+  [data-barra][data-sin-rol] [data-rol-en-la-barra] { display: none; }
+}
+
+/* Y si la marca, la chapa y la cuenta no caben ni sin la casa (piden
+ * 13,4rem, y a 320 px con la letra del navegador a 24 px la barra deja 11,3),
+ * o en el teléfono no cabe el rol, la barra se aprieta
+ * (barra-aplicacion.component.ts):
+ *
+ *   · menos hueco entre las piezas;
+ *   · la marca, a la letra del texto;
+ *   · la chapa, sin su flecha y con la señal del día movido en su esquina.
+ *
+ * Si aun así no cabe, la cuenta baja de renglón antes que salirse de la
+ * ventana. Partida en renglones (con el espaciado de quien lee), lleva aire
+ * arriba y abajo: si no, la marca quedaría pegada al borde de la ventana, y su
+ * anillo, cortado. En un renglón no cambia nada, porque lo de dentro no llega
+ * al alto de la barra. */
+[data-barra][data-apretada] {
+  column-gap: 0.5rem; flex-wrap: wrap; height: auto; min-height: 3.5rem; padding-block: 0.25rem;
+  & [data-logotipo] { font-size: 1rem; }
+  & > .ml-auto { gap: 0.25rem; }
+  & [data-desplegar-dia] { position: relative; padding-inline: 0.5rem; }
+  & [data-desplegar-dia] > app-icono { display: none; }
+  & [data-senal] { position: absolute; top: 0.25rem; right: 0.25rem; }
+}
+
+/* La casa va con sitio y entera o no va: la barra mide lo que le dejan sus
+ * demás piezas y, si no llega a 7rem o no le cabe en dos renglones, la oculta
+ * con su raya (barra-aplicacion.component.ts). La dicen entonces el Inicio y los
+ * documentos de Transparencia, a la vista, y el menú de la cuenta. */
+[data-barra][data-sin-casa] [data-casa] { display: none; }
+
+/* La miga que dice la casa (encabezado.component.ts) solo se oye mientras la
+ * barra la lleva a la vista (`data-casa-en-la-barra`, en la raíz); si la barra
+ * no le deja sitio, o en el teléfono, se ve, para que la casa se lea en algún
+ * sitio. En papel, donde no va la barra, se imprime. */
+@media screen {
+  :root[data-casa-en-la-barra] .miga-de-la-casa { @apply apartado; }
+}
+
+/* Lo que cae de la barra clavada (el menú de la cuenta y, en el teléfono, la
+ * hoja del día con su porqué) no sube al bajar la página: lo que no quepa sobre
+ * la navegación de abajo se desplaza dentro. Al desplegar «Por qué», la hoja
+ * sigue a su botón, que baja, con aire para que se vea también «Volver a hoy»,
+ * que va debajo. Se descuenta la barra sola, y no `--alto-barra-aplicacion`,
+ * que cuenta la banda del día: en una ventana ancha va debajo, y la tapa el
+ * menú. En pantalla baja, la barra se va con la página, y esto, con ella. */
+@utility cae-de-la-barra {
+  @media (height >= 30rem) {
+    max-height: calc(100dvh - 3.5rem - 1px - var(--reserva-abajo, 0px)); overflow-y: auto; overscroll-behavior: contain;
+    scroll-padding-bottom: 4rem;
+  }
+}
+
+/* Entradas de un menú desplegable (la cuenta, «Más»). */
+@utility entrada-menu {
+  @apply flex w-full items-center gap-3 min-h-11 px-4 text-pequeno text-left cursor-pointer transition-colors;
+  color: var(--color-texto);
+  @variant encima { background-color: var(--color-superficie-hundida); }
+  &[aria-current="page"] { font-weight: 600; }
+}
+
+@utility buzon {
+  color: var(--color-texto-suave);
+  &[aria-current="page"] { color: var(--color-texto); background-color: var(--color-superficie-hundida); }
+  @variant encima { color: var(--color-texto); background-color: var(--color-superficie-hundida); }
+}
+
+/* La cuenta del buzón, con un aro del fondo de la barra, que la separa del
+ * sobre. Los clics pasan al enlace. */
+@utility insignia {
+  @apply inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full text-micro font-semibold tabular-nums pointer-events-none;
+  background-color: var(--color-acento);
+  color: var(--color-sobre-acento);
+  box-shadow: 0 0 0 2px var(--color-fondo);
+}
+
+/* Un aviso de sesión presente al llegar (app.component.ts). */
+@utility aviso-de-sesion {
+  @apply border-b border-aviso-borde bg-aviso-fondo text-texto;
+  & > div { @apply marco py-4; }
+}
+
+/* Los avisos que flotan abajo: el mismo ámbar sobre la superficie, porque en
+ * oscuro es translúcido y dejaría ver lo que tapa. No pasan de media ventana:
+ * lo que no cabe se desplaza dentro, y detrás se sigue viendo lo enfocado. */
+@utility aviso-flotante {
+  @apply w-full max-w-formulario max-h-[50dvh] overflow-y-auto border border-aviso-borde text-texto rounded-tarjeta shadow-2 px-5 py-4;
+  background: linear-gradient(var(--color-aviso-fondo), var(--color-aviso-fondo)) var(--color-superficie);
+}
+
+/* La pantalla en curso ocupa el alto restante, para que su pie quede abajo
+ * aunque sea corta. */
+[data-pantalla] > :not(router-outlet) { flex: 1 0 auto; display: flex; flex-direction: column; }
+
+/* Lo clavado arriba y abajo publica su alto (`barra-aplicacion.component.ts`,
+ * `app.component.ts` y `reserva-barra.directive.ts`) para no tapar el ancla
+ * a la que se salta ni el control enfocado (WCAG 2.4.11). */
+html {
+  scroll-padding-top: var(--alto-barra-aplicacion, 0px);
+  scroll-padding-bottom: calc(var(--reserva-abajo, 0px) + var(--reserva-avisos, 0px) + var(--reserva-barra, 0px));
+}
+
+/* Lo que acompaña a la página clavado bajo la barra, a 1,5rem de ella. La barra
+ * es la de la aplicación o, en un manual leído sin sesión, la de las lecturas:
+ * la que no está no cuenta. */
+@utility bajo-la-barra {
+  position: sticky;
+  top: calc(var(--alto-barra-aplicacion, 0px) + var(--alto-barra-publica, 0px) + 1.5rem);
+}
+/* Con el foco dentro de la barra pegada abajo, solo cuenta lo que queda debajo
+ * de ella, los avisos: con su propio alto, el navegador desplazaría la página
+ * hasta despegarla. */
+html:has([data-pegada]:focus-within) {
+  scroll-padding-bottom: var(--reserva-avisos, 0px);
+}
+/* Y con el foco dentro de la de confirmar en su sitio, sin pegar, tampoco
+ * cuenta su alto: no tapa nada, es lo enfocado. Con él, al elegir lado el
+ * navegador daría por tapada la barra deslizante y desplazaría la página. */
+html:has(app-barra-confirmar:not([data-pegada]):focus-within) {
+  scroll-padding-bottom: calc(var(--reserva-abajo, 0px) + var(--reserva-avisos, 0px));
+}
+/* Ni el de la barra de arriba con el foco dentro de ella: va clavada, y lo suyo
+ * se ve a cualquier altura. Con él, al volver el foco a la cuenta o a la chapa
+ * del día, el navegador las daría por tapadas y movería lo que se está leyendo:
+ * Chrome, media ventana. */
+html:has(app-barra-aplicacion:focus-within) { scroll-padding-top: 0; }
+/* Donde se clava la barra pública (el manifiesto, la metodología y los manuales
+ * sin sesión) cuenta su alto, que ella publica (`barra-publica.component.ts`):
+ * uno o dos renglones. Hasta medirlo vale el de uno; en pantalla baja no se
+ * clava. En la portada se va con la página, y no cuenta. */
+html:has(app-barra-publica[data-fija]) {
+  scroll-padding-top: var(--alto-barra-publica, calc(3.5rem + 1px));
+  @variant baja { scroll-padding-top: 0; }
+}
+
+/* Los `<summary>` llevan la flecha de la aplicación; Safari pinta su triángulo
+ * aunque no sea elemento de lista. */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+
+/* El campo de buscar, sin la cruz de Chrome y Safari: lleva una propia
+ * (`app-buscador`), y la del navegador quita sitio a lo escrito aun sin
+ * verse. Lo vigila `ajustes`. */
+input[type='search']::-webkit-search-cancel-button { display: none; }
+
+/* Una fila que se pulsa entera. */
+@utility fila-pulsable {
+  cursor: pointer;
+  transition: background-color var(--paso-breve) var(--curva);
+  @variant encima { background-color: var(--color-superficie-hundida); }
+}
+
+/* Una fila de los documentos públicos de Inicio. La del publicado es un enlace
+ * de fila entera.
+ *
+ * Todas las filas de la lista (`@container/documentos`) tienen la misma forma.
+ * Con sitio, en un renglón, y las fechas casan por la derecha. La fila más larga
+ * («Comparaciones», publicado y hasta el olvido del año siguiente) pide 23 rem.
+ * Con menos de 23,5 (el teléfono, la columna de al lado de lo propio a 1024 px o
+ * la letra grande a 1280), la fecha va bajo el nombre en todas.
+ *
+ * Si aun así la fecha no cabe, se parte por su coma (dentro de cada trozo, los
+ * espacios no parten). Lo que no cabe ni solo en su renglón, con la letra del
+ * navegador a 32 px en un teléfono, se parte dentro de su palabra (`anywhere`),
+ * como los botones: nada se sale de la fila ni ensancha la página. */
+@utility fila-documento {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1 min-h-11 text-pequeno;
+  overflow-wrap: anywhere;
+  & > [data-cuando] { flex: 1 1 0; text-align: end; }
+  /* Sin enlace no hay flecha: se le guarda el sitio, y las fechas casan. En
+   * papel no la lleva ninguna, y no se guarda: casan a ras. */
+  &:not(a)::after { content: ''; flex: none; width: 1rem; }
+  @media print { &:not(a)::after { content: none; } }
+  &:is(a) > :first-child { @apply subrayado-fino; }
+  @variant encima { &:is(a) > :first-child { text-decoration-line: underline; } }
+  @container documentos (width < 23.5rem) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    gap: 0 0.75rem;
+    padding-block: 0.25rem;
+    & > span { grid-column: 1; }
+    & > [data-cuando] { text-align: start; }
+    /* La flecha es el `svg`: su `app-icono` no genera caja (`contents`). */
+    & > app-icono > svg, &:not(a)::after { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  }
+}
+
+/* El pulgar de la barra de confirmar (deslizador.component.ts), con aro de
+ * 2 px para llegar al 3:1 de WCAG 1.4.11 en los dos temas. */
+.barra-pulgar { box-shadow: inset 0 0 0 2px var(--color-sobre-primario); }
+
+/* La papeleta: cada una de las dos contribuciones de un duelo, que se pulsa
+ * entera. La elegida (`data-elegida`) se recuadra en tinta, como todo lo que se
+ * elige: el borde y un filo por dentro, que es una sombra, para que nada se
+ * mueva; y ya no ofrece la mano, porque pulsarla no hace nada. El acento queda
+ * para lo que firma, la barra de debajo, y para el anillo del foco, que así no
+ * se toma por la elección. En colores forzados, sin sombras, la dice un contorno
+ * del resaltado (abajo). */
+@utility papeleta {
+  background-color: var(--color-superficie);
+  /* Y el lienzo de lo que lleva encima, como toda caja de la superficie: lo
+   * neutro de la papeleta va a su paso, la ponga donde la ponga la pantalla.
+   * Tras el fondo y no delante: `compila` leería la papeleta como solo su
+   * lienzo, y la vería escrita a mano en cada caja de la superficie. */
+  @apply lienzo-superficie;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius-control);
+  transition: border-color var(--paso-breve) var(--curva), box-shadow var(--paso-breve) var(--curva);
+  &:not([data-elegida]) {
+    cursor: pointer;
+    @variant encima { border-color: var(--color-borde-control); }
+  }
+  &[data-elegida] { border-color: var(--color-texto); box-shadow: inset 0 0 0 1px var(--color-texto); }
+}
+
+/* Una opción que se pulsa entera (el comicio en que se entra, en su menú). La
+ * vigente (`aria-current`) se recuadra como la papeleta elegida. */
+@utility eleccion {
+  @apply w-full text-left px-4 py-3 rounded-control border cursor-pointer transition-colors;
+  background-color: var(--color-superficie);
+  border-color: var(--color-borde);
+  @variant encima { &:not([aria-current]) { border-color: var(--color-borde-control); } }
+  &[aria-current] { border-color: var(--color-texto); box-shadow: inset 0 0 0 1px var(--color-texto); cursor: default; }
+}
+
+/* Una fila que da paso (el rol y la fase del acceso): un botón de fila entera,
+ * que subraya su nombre (`data-nombre`) y adelanta su ángulo. La que no se puede
+ * pulsar no ofrece la mano ni se subraya: lo dicen su candado y su motivo. La
+ * esquina es para el anillo del foco, que la sigue. En una lista de menos de
+ * 11rem (un teléfono estrecho con la letra muy grande), el ángulo y el candado
+ * dejan su sitio al nombre: con ellos, «Clasificación» se partiría. */
+@utility fila-de-paso {
+  @apply w-full flex items-start gap-3 rounded-control text-left cursor-pointer;
+  @container (width < 11rem) { & > app-icono { display: none; } }
+  & [data-nombre] { @apply subrayado-fino; }
+  @variant encima { &:not([aria-disabled="true"]) [data-nombre] { text-decoration-line: underline; } }
+  &[aria-disabled="true"] { cursor: not-allowed; }
+}
+
+/* Una fila de los comicios de la casa (comicios-casa.component.ts), que se
+ * pulsa entera. */
+@utility fila-comicio {
+  @apply w-full flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5 text-left cursor-pointer transition-colors;
+  @variant encima { &:not([aria-current]) { background-color: var(--color-superficie-hundida); } }
+  &[aria-current] { background-color: var(--color-superficie-hundida); box-shadow: inset 3px 0 0 var(--color-primario); cursor: default; }
+}
+
+/* Una sección de las pantallas largas de ajustes, con índice
+ * (indice-local.component.ts). Al saltar a ella, se detiene con aire bajo la
+ * barra. */
+@utility seccion-ajustes {
+  @apply scroll-mt-6 border-t border-texto pt-5 sm:pt-6;
+}
+
+/* Entrada del índice. Por debajo de 1024 px, en texto, como el sumario del
+ * manual, porque casillas con borde pesarían como botones; desde ahí, un renglón
+ * de columna. Con el dedo, de 44 × 44 px como poco en los dos («Marco»,
+ * «Precio»): sus renglones se espacian. */
+@utility indice-local {
+  @apply inline-flex items-center min-h-6 text-pequeno text-texto text-left cursor-pointer underline underline-offset-4 decoration-borde-control;
+  @variant encima { text-decoration-color: currentColor; }
+  @media (width >= 64rem) {
+    @apply w-full min-h-10 px-3 rounded-r-control text-texto-suave no-underline transition-colors;
+    @variant encima { color: var(--color-texto); background-color: var(--color-superficie-hundida); }
+    &[aria-current] { color: var(--color-texto); background-color: var(--color-superficie-hundida); box-shadow: inset 3px 0 0 var(--color-primario); }
+  }
+  @variant dedo { min-height: var(--spacing-diana); min-width: var(--spacing-diana); }
+}
+
+/* La barra de guardar de un formulario: al pie, y con cambios sin guardar
+ * (`data-clavada`), clavada abajo dentro de él. */
+@utility barra-guardar {
+  @apply flex flex-wrap items-center gap-x-4 gap-y-3 rounded-tarjeta;
+  &[data-clavada] {
+    @apply border border-borde bg-superficie px-4 py-3 shadow-2 sm:px-5;
+  }
+  /* Clavada, salvo si pasa de media ventana (`data-alta`,
+   * reserva-barra.directive.ts): entonces se queda en su sitio con su
+   * recuadro, al pie del formulario, y no tapa la vista. */
+  &[data-clavada]:not([data-alta]) {
+    @apply sticky z-20;
+    bottom: calc(var(--reserva-abajo, 0px) + var(--reserva-avisos, 0px) + 0.75rem);
+    /* En pantalla baja, en el sitio de la navegación, que el armazón aparta
+     * mientras la barra va clavada: a lo ancho, con su alto y su fondo, y
+     * sin flotar. Encima de la navegación, las dos se comerían la vista de
+     * un teléfono tumbado. */
+    @variant baja {
+      @apply a-sangre gap-y-1 rounded-none border-x-0 border-b-0 shadow-none;
+      bottom: var(--reserva-avisos, 0px);
+      min-height: calc(var(--alto-navegacion) + 1px + env(safe-area-inset-bottom, 0px));
+      padding-top: 0.375rem;
+      padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px));
+      & .boton { --alto-del-boton: 2.25rem; --relleno-del-boton: 0.75rem; }
+      /* Con el dedo, sus botones miden 44, y el relleno baja a 2 px para que
+       * la barra siga en el alto de la navegación. */
+      @variant dedo {
+        padding-top: 0.125rem;
+        padding-bottom: calc(0.125rem + env(safe-area-inset-bottom, 0px));
+        & .boton { --alto-del-boton: var(--spacing-diana); }
+      }
+    }
+  }
+}
+
+/* El carril que guarda las casillas de `opcion` (opciones.component.ts): sus
+ * esquinas son las de la casilla más el relleno del carril (`p-1`) y su borde,
+ * concéntricas. Con las de una tarjeta, la elegida quedaría más redonda que el
+ * hueco que la guarda. */
+@utility carril-de-opciones { border-radius: calc(var(--radius-control) + 0.25rem + 1px); }
+
+/* El rótulo de una opción de `app-opciones`, al que pinta el radio escondido
+ * que lleva delante. */
+@utility opcion {
+  @apply flex h-full items-center justify-center text-center text-balance px-1.5 sm:px-2 py-2 rounded-control text-pequeno font-semibold cursor-pointer transition-colors;
+  color: var(--color-texto-suave);
+  @variant encima { color: var(--color-texto); }
+  :checked + & { background-color: var(--color-superficie); color: var(--color-texto); box-shadow: inset 0 0 0 1px var(--color-texto); }
+  /* En la tinta lo hundido es más claro que la superficie, y la elegida, en la
+   * superficie, parecería un hueco en su carril. Va en el gris de la
+   * selección, más claro que el carril. */
+  :where(.dark) :checked + & { background-color: var(--color-seleccion); }
+  :focus-visible + & { outline: 2px solid var(--color-acento); outline-offset: 2px; }
+}
+
+/* La ficha de un número (`zvFicha`, ficha.directive.ts). La cifra es un dato,
+ * en Inter con cifras tabulares, no un sello. Mínimo 24 × 24 (WCAG 2.5.8), y
+ * la que se pulsa, 44 × 44 con el dedo, por fuera (`diana`). */
+@utility ficha {
+  @apply inline-flex items-center justify-center min-w-6 h-6 px-1 text-micro font-semibold tabular-nums leading-none align-middle whitespace-nowrap transition-colors;
+  &:is(a, button) { cursor: pointer; @apply diana; }
+}
+@utility ficha-persona { border-radius: 9999px; }
+@utility ficha-cosa { border-radius: var(--radius-control); }
+@utility ficha-neutra { color: var(--color-texto); @apply fondo-neutro; }
+@utility ficha-enlazada {
+  background-color: var(--color-superficie);
+  box-shadow: inset 0 0 0 1px var(--color-borde-control);
+  color: var(--color-acento);
+  @variant encima { box-shadow: inset 0 0 0 2px var(--color-acento); }
+}
+@utility ficha-propia {
+  background-color: var(--color-acento);
+  color: var(--color-sobre-acento);
+  @variant encima { &:is(a, button) { box-shadow: inset 0 0 0 2px var(--color-sobre-acento); } }
+}
+
+/* La chapa de un estado (`zvChapa`, chapa.directive.ts): el color es el estado;
+ * el texto dice de qué. Su radio es el del control, se parta o no en renglones:
+ * el mismo en la de uno que en la de dos, lejos de la primera y de la última
+ * letra (lo mide `enteras`). */
+@utility chapa {
+  @apply icono-delante gap-1.5 px-2.5 py-0.5 rounded-control text-micro text-left border border-transparent;
+
+  /* La que se pulsa va en la letra pequeña, que se lee para actuar, muestra
+   * contorno al pasar y crece por fuera, sin ensanchar su fila: 10 px por
+   * arriba y por abajo, desde dentro de su borde. Con la letra de fábrica dan
+   * un objetivo de 44 px de alto (más con la grande); con el dedo, crece lo que
+   * le falte para los 44, como una `diana`. */
+  &:is(a, button) { @apply text-pequeno; position: relative; cursor: pointer; transition: border-color var(--paso-breve) var(--curva); }
+  &:is(a, button)::after { content: ""; position: absolute; inset: -0.625rem -0.25rem; }
+  @variant dedo { &:is(a, button)::after { inset-block: min(-0.625rem, calc((100% - var(--spacing-diana)) / 2)); } }
+  @variant encima { &:is(a, button):not([aria-pressed="true"]) { border-color: currentColor; } }
+}
+@utility chapa-acento {
+  background-color: var(--color-info-fondo); color: var(--color-acento); border-color: var(--color-info-borde);
+  &[aria-pressed="true"] { background-color: var(--color-acento); color: var(--color-sobre-acento); border-color: var(--color-acento); }
+}
+@utility chapa-exito {
+  background-color: var(--color-exito-fondo); color: var(--color-exito); border-color: var(--color-exito-borde);
+  &[aria-pressed="true"] { background-color: var(--color-exito); color: var(--color-sobre-primario); border-color: var(--color-exito); }
+}
+@utility chapa-aviso {
+  background-color: var(--color-aviso-fondo); color: var(--color-aviso); border-color: var(--color-aviso-borde);
+  &[aria-pressed="true"] { background-color: var(--color-aviso); color: var(--color-sobre-primario); border-color: var(--color-aviso); }
+}
+@utility chapa-peligro { background-color: var(--color-peligro-fondo); color: var(--color-peligro); border-color: var(--color-peligro-borde); }
+@utility chapa-neutra {
+  color: var(--neutra-letra, var(--color-texto-suave)); @apply fondo-neutro;
+  &[aria-pressed="true"] { background-color: var(--color-texto-suave); color: var(--color-superficie); border-color: var(--color-texto-suave); }
+}
+@utility chapa-contorno { color: var(--color-texto-suave); border-color: var(--color-borde-control); }
+/* El número de un paso en una secuencia, con el color de su `chapa-*`. */
+@utility numero-de-paso {
+  @apply shrink-0 w-6 h-6 rounded-full border font-serif font-semibold text-micro flex items-center justify-center;
+}
+/* El estado, además del color: punto si está en curso, marca si cerró. Sin
+ * contenido, no alteran lo que lee el lector de pantalla. */
+@utility chapa-viva {
+  &::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 9999px; background-color: currentColor; }
+}
+@utility chapa-hecha {
+  &::before {
+    content: ""; width: 0.75rem; height: 0.75rem; background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+
+/* Foco de teclado siempre visible (decálogo, E.2): una sola regla para todo lo
+ * enfocable. `!important` para ganar también a cada `outline-none`;
+ * `:focus-visible` para que no salga al hacer clic. El grosor, de dos píxeles y
+ * de tres con más contraste, va en `--grosor-del-anillo`: lo restan los anillos
+ * que van por dentro. */
+:root {
+  --grosor-del-anillo: 2px;
+  @media (prefers-contrast: more) { --grosor-del-anillo: 3px; }
+}
+:focus-visible {
+  outline: var(--grosor-del-anillo) solid var(--color-acento) !important;
+  outline-offset: 2px !important;
+}
+/* Lo enfocable se detiene junto a lo clavado con el anillo entero a la vista
+ * (`scroll-padding`, en `html`): el anillo sale de la caja lo que suman su
+ * desplazamiento y su grosor, hasta 5 px. También lo que se despliega, que
+ * empieza en su botón. */
+:is(a[href], button, input, select, textarea, summary, [tabindex], app-desplegable) { scroll-margin-block: 5px; }
+/* Al activar la cuenta en el Inicio, el foco pasa al botón de lo que toca, y en
+ * un teléfono «Cuenta activada», del mismo color, flotaría sobre medio rótulo.
+ * Mientras se ve ese aviso, el botón se detiene por encima: cuenta su alto, lo
+ * que lo separa de la navegación y medio rem. Arriba, el mismo margen, para que
+ * el botón que queda fuera de la vista se siga centrando. Lo mira `movil`. */
+:root:has(app-activar-cuenta [data-burbuja]) [data-siguiente-paso] { scroll-margin-block: 4.25rem; }
+/* «Tu firma», en la sala de publicación, se detiene con lo que lleva debajo: el
+ * nombre con que se firma y, si no coincide, el error. En un portátil, el
+ * tabulador dejaría el campo a ras del borde de la ventana, y los dos, fuera. */
+#firma-contribucion { scroll-margin-bottom: 5rem; }
+/* Por dentro en las filas que ocupan su tarjeta de lado a lado: la tarjeta
+ * recorta lo que sale y el anillo perdería los lados. A un cuarto de rem del
+ * borde (4 px con la letra de fábrica), para que su esquina quepa en la de la
+ * tarjeta, que crece con la letra: con la muy grande y más contraste, a 3 px,
+ * la perdería. */
+:is(.fila-pulsable, .fila-comicio):focus-visible { outline-offset: calc(-0.25rem - var(--grosor-del-anillo)) !important; }
+/* Por dentro y a ras de su borde en los destinos de la navegación de abajo, que
+ * llegan al de la ventana: por fuera, el anillo perdería el lado de abajo. A
+ * ras, no pisa el icono ni el rótulo, tampoco con la letra muy grande. */
+.destino-inferior:focus-visible { outline-offset: calc(-1 * var(--grosor-del-anillo)) !important; }
+/* Y en las entradas de un menú, que lo ocupan de lado a lado: el de la cuenta
+ * se desplaza si no cabe, y recorta lo que sale. */
+.entrada-menu:focus-visible { outline-offset: calc(-1 * var(--grosor-del-anillo)) !important; }
+/* Y en los destinos de la barra de arriba, que la ocupan de alto a alto y van
+ * pegados al borde de arriba de la ventana: por fuera, el anillo perdería su
+ * lado de arriba. Por dentro, sin llegar a la raya del destino en curso. Al
+ * pie de la portada van sin aire a un lado, y por dentro pisaría su texto. */
+header .destino:focus-visible { outline-offset: -4px !important; }
+/* Y en la ventana modal (`dialogo`), que ocupa la pantalla: cuando no cabe, se
+ * desplaza, y Chrome la pone en el tabulador para moverla con las flechas,
+ * aunque lleve botones. Por fuera, su anillo no se vería, salvo en el hueco
+ * del carril, sobre el velo, donde el acento del claro se queda en 1,5:1. Va a
+ * 8 px del borde, libre de la barra de desplazamiento, sobre el velo: en el
+ * claro, del color de la superficie; en el oscuro, el acento ya se lee en él. */
+.dialogo:focus-visible { outline-color: var(--color-superficie) !important; outline-offset: -8px !important; }
+.dark .dialogo:focus-visible { outline-color: var(--color-acento) !important; }
+
+/* «Saltar al contenido» (app.component.ts): escondido como `sr-only` hasta que
+ * recibe el foco; entonces, arriba a la izquierda (fuera de la muesca), sobre
+ * la barra y la raya de carga. Aparece encima de lo que haya (la barra o, en
+ * el acceso, el escenario, oscuro en los dos temas), donde el anillo del
+ * acento no llega al 3:1: va por dentro y del color de su letra, que se lee
+ * sobre su propio fondo como ella. */
+.saltar-al-contenido { position: fixed; top: 0.5rem; left: max(0.5rem, env(safe-area-inset-left, 0px)); z-index: 70; }
+.saltar-al-contenido:focus-visible { outline-color: currentColor !important; outline-offset: -5px !important; }
+.saltar-al-contenido:not(:focus) { @apply apartado; min-height: 0; padding: 0; border: 0; }
+
+/* El anillo no sale en lo que no es un control: lo que lleva `tabindex="-1"` lo
+ * enfoca la aplicación para anunciarlo (el título de cada pantalla, el texto
+ * que se juzga, el aviso de la DEMO), y Chrome puede darlo por visible antes de
+ * usar el ratón. Gana por la especificidad del atributo. */
+[tabindex="-1"]:focus-visible {
+  outline: none !important;
+}
+
+/* Colores forzados (contraste alto de Windows): quitan fondos y sombras, y solo
+ * sobreviven texto y bordes. Estas reglas devuelven lo que se pierde.
+ *
+ * Colores del sistema (ButtonText, Highlight). Contornos hacia dentro, para
+ * que nada se mueva; el anillo del foco los sustituye. */
+@media (forced-colors: active) {
+  button { outline: 1px solid ButtonText; outline-offset: -1px; }
+  button[aria-disabled="true"] { outline-color: GrayText; }
+
+  [role="slider"] { outline: 2px solid ButtonText; outline-offset: -2px; }
+  .barra-relleno { forced-color-adjust: none; background-color: Highlight; }
+  /* El rótulo, sin la placa del color de la página que el navegador pone aquí
+     detrás de cada texto: taparía el recorrido, y la copia que lo releva en él
+     quedaría sobre su mismo color. */
+  .barra-rotulo > span { forced-color-adjust: none; color: CanvasText; }
+  .barra-rotulo > .barra-copia { color: HighlightText; }
+  .barra-pulgar { forced-color-adjust: none; background-color: ButtonText; }
+  .barra-pulgar svg { color: ButtonFace; }
+  [aria-disabled="true"] .barra-pulgar { background-color: GrayText; }
+
+  [role="switch"] { border: 1px solid ButtonText; }
+  [role="switch"] > span { forced-color-adjust: none; background-color: ButtonText; }
+  [role="switch"][aria-checked="true"] { forced-color-adjust: none; background-color: Highlight; border-color: Highlight; }
+  [role="switch"][aria-checked="true"] > span { background-color: HighlightText; }
+
+  [data-duelo][data-elegida] { outline: 4px solid Highlight; outline-offset: 2px; }
+
+  /* La firma tapada es un fondo, y aquí la dibuja su borde: sin difuminar ni
+     atenuar, que lo dejarían en un filo que no se ve (la sala y la portada la
+     difuminan y la atenúan). */
+  [data-tapada] { filter: none; opacity: 1; }
+
+  /* El calendario (fases.component.ts): fase en curso y su avance, en el
+     resaltado; tramo hecho, con su relleno, en el texto; el que falta, en gris.
+     El trazo del acceso se quita porque cortaría el contorno de cada botón de
+     fase. */
+  [data-punto], [data-relleno] { forced-color-adjust: none; background-color: Highlight; }
+  [data-tramo] { forced-color-adjust: none; background-color: GrayText; }
+  [data-tramo="hecha"], [data-tramo="hecha"] [data-relleno] { background-color: CanvasText; }
+  [data-trazo] { display: none; }
+
+  /* Las barras que miden una proporción (`data-proporcion`): el carril, por un
+     contorno hacia dentro del color del texto, y lo medido, en el resaltado,
+     como lo andado del calendario. */
+  [data-proporcion] { outline: 1px solid CanvasText; outline-offset: -1px; }
+  [data-proporcion] > * { forced-color-adjust: none; background-color: Highlight; }
+
+  /* La raya de carga: el tramo que corre, en el resaltado. */
+  .barra-cargando > * { forced-color-adjust: none; background-color: Highlight; }
+
+  /* El punto y la marca de las chapas, que se pintan con un fondo. */
+  .chapa-viva::before, .chapa-hecha::before { forced-color-adjust: none; background-color: CanvasText; }
+
+  /* Lo actual y lo puesto (destinos, buzón, pestañas, filtros, chapas que
+     filtran, comicio o sección vigentes) se marca con fondo, raya de fondo o
+     sombra, que aquí se pierden. Va en Highlight: relleno, raya o, en una
+     fila, un contorno interior más grueso que el de los botones. Lo relleno,
+     también la opción elegida, deja su recuadro de tinta, que es una sombra
+     con un color propio: aquí lo dice el relleno. */
+  .destino[aria-current="page"]::after, .destino-inferior:is([aria-current="page"], [data-actual])::before,
+  .pestana-raya[aria-current="page"]::after { forced-color-adjust: none; background-color: Highlight; }
+  .pestana:is([aria-current="page"], [aria-pressed="true"]), .filtro[aria-pressed="true"], .chapa[aria-pressed="true"],
+  .buzon[aria-current="page"], [role="radiogroup"] input:checked + span {
+    forced-color-adjust: none; background-color: Highlight; color: HighlightText; border-color: Highlight; box-shadow: none;
+  }
+  .eleccion[aria-current], .fila-comicio[aria-current] { outline: 3px solid Highlight; outline-offset: -3px; }
+  @media (width >= 64rem) {
+    .indice-local[aria-current], .manual .lateral-manual .indice-manual button[aria-current] { outline: 3px solid Highlight; outline-offset: -3px; }
+  }
+
+  /* La cuenta del buzón, rellena del color del texto con aro de la página. */
+  .insignia { forced-color-adjust: none; background-color: CanvasText; color: Canvas; box-shadow: 0 0 0 2px Canvas; }
+}
+
+/* El carril de desplazamiento, siempre puesto: si apareciera al alargarse la
+ * página, lo demás saltaría de lado. */
+html {
+  overflow-y: scroll;
+}
+
+/* Con una ventana modal abierta, la página no se desplaza: la rueda, AvPág o
+ * Fin la moverían por debajo. Se guarda el hueco del carril para que nada se
+ * corra; la ventana que no cabe se recorre por dentro.
+ *
+ * El velo (`::backdrop`) cubre la ventana sin el hueco, que pinta el color del
+ * lienzo: se le da el del velo ya puesto sobre el fondo, para que no quede una
+ * franja clara. La página sigue en el fondo: lo pinta el cuerpo, que la cubre
+ * entera. */
+html:has(dialog:modal) {
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
+  background-color: var(--color-velo-opaco);
+}
+
+/* Los títulos, en la letra de remate: su pila, en el tema. */
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Ninguna palabra se sale de su caja: lo que escribe la gente (una dirección de
+ * internet, el nombre de una casa sin espacios) desplazaría de lado la página
+ * entera. Se parte sin guion y solo si no cabe en un renglón, cosa que a los
+ * textos de la aplicación no les pasa (lo vigila `enteras`). `break-word` no
+ * cambia el ancho mínimo de nada. Donde la caja se ajusta a su contenido (una
+ * celda, una fila flexible), se usa `wrap-anywhere`, que sí cuenta al medir.
+ * Las tarjetas del duelo van cada una en su mitad (`min-w-0`). Lo vigila
+ * `desborde`. */
+body {
+  overflow-wrap: break-word;
+}
+
+/* Los títulos no se parten con guion: donde el navegador trae diccionario,
+ * `hyphens: auto` parte también palabras que caben enteras, para repartir o
+ * llenar renglones. Lo vigila `enteras`. Lo que no cabe en un renglón entero
+ * (un nombre sin espacios) se parte sin guion: `anywhere` porque, a diferencia
+ * de `break-word`, cuenta en el ancho mínimo de una columna ajustada. */
+h1, h2, h3, h4 {
+  overflow-wrap: anywhere;
+}
+
+/* El título de la pantalla cabe con su palabra más larga, «Administración», que
+ * mide 8,05 veces su letra. Por debajo de 640 px la letra baja lo justo para
+ * que esa palabra quepa en el ancho de la página (`pagina`) menos su aire; en
+ * los demás casos manda `titulo-2`. La tarjeta del acceso es más estrecha, y con
+ * esa letra cabe la suya, «Participante». */
+@media (width < 40rem) {
+  .titulo-de-pantalla {
+    font-size: min(var(--text-titulo-2), calc((100cqi - 2 * var(--aire-del-marco, 1rem)) / 8.15));
+  }
+}
+
+/* Los títulos reparten sus renglones («Configuración / del servicio»); el resto
+ * del texto evita dejar sola la última palabra (en el teléfono, una de cada
+ * seis frases). Lo centrado no se reparte como título porque el navegador
+ * solo lo hace en pocos renglones. Se usa `text-wrap-style` y no el atajo, que
+ * anularía `whitespace-nowrap`. */
+html { text-wrap-style: pretty; }
+h1, h2, h3, h4 { text-wrap-style: balance; }
+/* Salvo lo que se escribe: las palabras no deben saltar al teclear. */
+textarea { text-wrap-style: auto; }
+
+/* Los encabezados con `epigrafe` siguen en palo seco. */
+:is(h1, h2, h3, h4).epigrafe {
+  font-family: var(--font-sans);
+}
+
+/* La interfaz se alinea a la izquierda. El justificado queda para la lectura
+ * larga (`lectura-larga`, `.manual`) y desde 40rem: en columnas estrechas abre
+ * huecos de una palabra.
+ *
+ * Lo justificado parte palabras (`hyphens: auto`, según `<html lang>`); sin
+ * partir, abre huecos grandes. No todo Chromium de las comprobaciones trae
+ * diccionario, y por eso `calles` exige la declaración y no el resultado. Lo
+ * centrado y lo monoespaciado no se justifican: un guion en una huella, una
+ * orden o un código añadiría un carácter a lo que se compara a ojo. La
+ * entradilla tampoco: apenas llena dos renglones, y el primero se estiraría.
+ *
+ * En la capa de la base y sin especificidad (`:where`), para que gane cualquier
+ * utilidad de alineación o regla de los manuales. */
+@layer base {
+  @media (width >= 40rem) {
+    :where(.lectura-larga, .manual) :where(p, li):where(:not(.text-center *, .text-left *, .text-right *, .sello, .text-entradilla)) {
+      text-align: justify;
+      hyphens: auto;
+    }
+  }
+
+  /* Tampoco en un contenedor de menos de 24rem (unas 55 letras por renglón),
+   * aunque la pantalla sea ancha. */
+  @container (width < 24rem) {
+    :where(.lectura-larga, .manual) :where(p, li) { text-align: start; hyphens: manual; }
+  }
+}
+
+/* La lectura larga, con interlínea de 1,75, como los manuales. */
+.lectura-larga { line-height: 1.75; }
+
+/* Lo monoespaciado no se parte. */
+code, kbd, samp, pre, .sello { hyphens: manual; }
+
+/* La barra de desplazamiento, en Chrome, Edge y Safari. Con su alto, para la
+ * que corre de lado: sin él, bajo las pestañas de Transparencia, a media
+ * pantalla, saldría con los 15 px del navegador. */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-superficie-hundida);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-borde-control);
+  border-radius: 9999px;
+}
+
+@media (hover: hover) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-texto-suave);
+  }
+}
+
+/* Rótulos abreviados (ID, #, Pts): el nombre entero en un globo a los 150 ms;
+ * el `title` del navegador tarda cerca de un segundo.
+ *
+ * El lector de pantalla lo toma de `aria-label`, sin `title`, que saldría
+ * encima. Va debajo del rótulo porque el `overflow-x-auto` de las tablas
+ * recorta también en vertical.
+ *
+ * Con `display: none` mientras no se ve, porque transparente ensancharía la
+ * página. `display` se anima con el fundido.
+ *
+ * WCAG 1.4.13: sale también con el teclado, se puede sobrevolar y Escape lo
+ * calla (`pistas.ts`, que además evita que pulsar el globo pulse su botón).
+ *
+ * El hueco hasta el rótulo es un borde transparente y no un margen, para no
+ * salir del globo al cruzarlo: mientras `display` se anima a `none`, el
+ * navegador ya no lo cuenta bajo el ratón. Las esquinas de ese lado suman el
+ * hueco para seguir redondas. */
+.pista { position: relative; }
+/* Lo que lleva globo y no es un control (una cabecera abreviada, una chapa)
+ * lo dice con el cursor de la ayuda; un botón o un enlace conservan el suyo. */
+.pista:not(button, a) { cursor: help; }
+
+/* El globo va centrado sobre su rótulo, también en la primera columna, que mide
+ * lo que lleva: el de «#», «Número de fila», más ancho que su columna, asoma
+ * de la tabla, que va sin caja y no lo recorta. El que así se arrimaría a menos
+ * de medio rem de la ventana, o de la tabla que se desplaza y lo recorta, se
+ * corre hacia dentro: `--corrimiento-del-globo`, que pone `pistas.ts`.
+ * Ensanchar la columna a lo que pide el globo (7rem) dejaría el número en
+ * 112 px y partiría en más renglones lo de su lado: a 768 px, el vínculo de la
+ * cola de cotejo iría en cinco, y no en tres, y la tabla de Espacios se
+ * desplazaría de lado. */
+.pista::after {
+  --hueco: 0.375rem;
+  content: attr(data-pista);
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(calc(-50% + var(--corrimiento-del-globo, 0px)));
+  z-index: 20;
+  white-space: nowrap;
+  padding: 0.25rem 0.5rem;
+  border-top: var(--hueco) solid transparent;
+  border-radius: var(--radius-control) / calc(var(--radius-control) + var(--hueco)) calc(var(--radius-control) + var(--hueco)) var(--radius-control) var(--radius-control);
+  background: var(--color-primario) padding-box;
+  color: var(--color-sobre-primario);
+  /* La letra de la interfaz, no la del rótulo, que puede ser monoespaciada. */
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  pointer-events: none;
+  cursor: default;
+  transition: opacity var(--paso-breve) var(--curva), display var(--paso-breve) var(--curva) allow-discrete;
+}
+
+/* Las cabeceras se enfocan con el tabulador para sacar su globo. Su anillo va
+ * por dentro, porque la tabla que se desplaza recortaría el de fuera, y a un
+ * cuarto de rem del borde, como el de las filas. */
+th.pista:focus-visible { outline-offset: calc(-0.25rem - var(--grosor-del-anillo)) !important; }
+
+/* Arriba en las celdas del cuerpo, donde el de la última fila caería fuera
+ * del contenedor; encima siempre hay otra fila o la cabecera. La sombra es
+ * `drop-shadow`, que sigue el fondo y no incluye el hueco del borde. */
+.pista-arriba::after {
+  top: auto;
+  bottom: 100%;
+  border-top: 0;
+  border-bottom: var(--hueco) solid transparent;
+  border-radius: var(--radius-control) / var(--radius-control) var(--radius-control) calc(var(--radius-control) + var(--hueco)) calc(var(--radius-control) + var(--hueco));
+  box-shadow: none;
+  filter: drop-shadow(0 2px 2px var(--color-sombra)) drop-shadow(0 8px 12px var(--color-sombra-amplia));
+}
+
+/* Las frases, en varios renglones, para que cerca del borde no se salgan de la
+ * ventana. Donde haga falta, un `&#10;` en el texto marca el corte. */
+.pista-frase::after { white-space: pre-line; width: max-content; max-width: 10rem; text-align: center; }
+
+/* El globo que no cabe en un renglón entre los bordes de lo que lo recorta se
+ * parte a lo ancho que quede (`pistas.ts`). */
+.pista[data-globo-partido]::after { white-space: pre-line; width: max-content; max-width: var(--ancho-del-globo); text-align: center; }
+
+/* Este `:hover` va sin `(hover: hover)`: en pantalla táctil, tocar el rótulo
+ * es la única manera de leerlo entero. El navegador suelta el `:hover` al salir
+ * el globo, así que lo tocado lo marca `pistas.ts` (`data-pista-tocada`). */
+.pista:is(:hover, :focus-visible, [data-pista-tocada]):not([data-pista-callada])::after { display: block; opacity: 1; transition-delay: 150ms; }
+@starting-style { .pista:is(:hover, :focus-visible, [data-pista-tocada]):not([data-pista-callada])::after { opacity: 0; } }
+.pista[data-pista-callada]::after { transition: none; }
+
+/* Solo el globo que sacó el ratón atiende al ratón: el del foco deja pulsar
+ * lo que tapa. Nunca en pantalla táctil, donde se tragaría el toque
+ * siguiente. */
+@media (hover: hover) {
+  .pista:hover:not([data-pista-callada])::after { pointer-events: auto; }
+}
+
+/* Lo que solo lleva un icono (el buzón, la cruz, la marca que coteja) muestra
+ * su nombre en el globo al pasar o con el teclado.
+ *
+ * Con el dedo, el globo de lo que se pulsa no sale: se quedaría encima de lo
+ * recién cambiado hasta el toque siguiente. Con teclado sí
+ * (`:focus-visible`). */
+@media (hover: none) {
+  .pista:is(button, a):hover:not(:focus-visible)::after { display: none; }
+}
+
+/* Lo que flota en el color del primario: el aviso de cada pantalla
+ * (`data-burbuja`) y el de la raíz. Se ajusta a su texto, y parte un nombre de
+ * una pieza, que la sacaría de la ventana. Lleva un filete por dentro, en el
+ * tono de lo que va encima del primario: en el tema claro, sobre algo en la
+ * tinta (el cierre de la portada y su pie), la caja y su sombra se funden con lo
+ * que tapan, y su texto se leería como un renglón más. Sobre la página no se ve,
+ * porque lleva su tono, y en colores forzados, sin fondo ni sombra, el modo lo
+ * pinta del color del texto. Hacia dentro, para que nada se mueva. Lo miran
+ * `guardia` y `legible`.
+ *
+ * Cede a lo que se abre donde flota, que quedaría debajo como si no se hubiera
+ * abierto: no se ve mientras está abierto «Más» o, en pantalla baja, un menú
+ * (`app-menu`). Al cerrarlos vuelve, si aún le queda tiempo. Lo mira
+ * `desplazamiento`. */
+@utility burbuja {
+  @apply max-w-formulario text-center wrap-anywhere bg-primario text-sobre-primario text-pequeno font-semibold px-5 py-3 rounded-tarjeta shadow-2;
+  outline: 1px solid var(--color-sobre-primario);
+  outline-offset: -1px;
+  :root:has(#destinos-mas) & { visibility: hidden; }
+  @variant baja { :root:has(app-menu > [aria-expanded="true"]) & { visibility: hidden; } }
+}
+
+/* En colores forzados el globo pierde fondo y sombra: lo cierra un filo
+ * interior que no toca el hueco. Los colores van fijados porque el modo
+ * pintaría el hueco (un borde) del color del texto. */
+@media (forced-colors: active) {
+  .pista::after {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: inset 0 0 0 1px CanvasText;
+    filter: none;
+  }
+}
+
+/* El cambio de tema, de una vez: mientras dura, todo funde sus colores y sus
+ * sombras en el paso largo, también lo que no lleva transición (el texto, una
+ * tarjeta) o la lleva en otro paso. Sin la clase, lo que lleva su transición
+ * cambiaría a su ritmo y lo demás de golpe: un título claro sobre la página
+ * aún clara se perdería. La pone quien cambia el tema con la página abierta,
+ * y la quita al acabar: `preferencias.ts`, si se elige en el perfil o en otra
+ * pestaña, y el guion de `index.html`, si cambia el del sistema. El anillo
+ * del foco no funde: llega entero con el foco. */
+.theme-transition,
+.theme-transition *,
+.theme-transition *:before,
+.theme-transition *:after {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow !important;
+  transition-duration: var(--paso-largo) !important;
+  transition-timing-function: var(--curva) !important;
+}
+
+/* El aviso de un arranque fallido (`index.html`): cubre la página, sin ocupar
+ * sitio en ella, y no se ve hasta que un guion lo enseña (`data-fallido`):
+ * `main.ts`, si el arranque falla, o el de `index.html`, si cinco segundos
+ * después de la carga nadie lo ha quitado. Por si no se ejecuta ninguno (o
+ * la carga no acaba nunca), la hoja lo enseña al minuto: a 50 kbit/s, con
+ * la tarifa de datos agotada, la aplicación tarda 52 segundos en llegar. El
+ * retraso no lo acorta el movimiento reducido, que solo acorta la duración. */
+[data-sin-arranque] {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  visibility: hidden;
+  animation: sin-arranque 0s 60s forwards;
+}
+[data-sin-arranque][data-fallido] {
+  visibility: visible;
+  animation: none;
+}
+@keyframes sin-arranque {
+  to { visibility: visible; }
+}
+
+/* La cabecera de la portada que trae escrita `index.html`, solo en su
+ * dirección. Para que nada se mueva al quitarla, va encima, sin ocupar sitio, y
+ * guarda el de la barra de desplazamiento. */
+[data-primera-vista] { position: absolute; inset: 0 0 auto; }
+html:not([data-portada]) [data-primera-vista] { display: none; }
+html:has([data-primera-vista]) { scrollbar-gutter: stable; }
+
+@keyframes pulse-once {
+  0% { transform: scale(0.98); opacity: 0.8; }
+  50% { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pulse-once {
+  animation: pulse-once var(--paso-largo) var(--curva) forwards;
+}
+
+/* Entrada de lo que aparece sin cambiar de página (avisos, diálogos, bloques
+ * desplegados): sube cuatro píxeles mientras se vuelve opaco.
+ *
+ * Con `forwards`, el elemento queda como raíz de fondo y un `backdrop-filter`
+ * dentro no difumina nada: el fondo del diálogo de redacción va en
+ * `::backdrop`. */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-fade-in {
+  animation: fade-in var(--paso-largo) var(--curva) forwards;
+}
+
+/* Lo que se despliega a mano entra con el mismo gesto, y solo al abrirse: lo
+ * que ya está a la vista al llegar no se mueve. Sin `forwards`: al acabar no
+ * deja un contexto de apilamiento, y los globos de dentro siguen saliendo por
+ * encima de lo que va detrás. */
+.animate-despliegue {
+  animation: fade-in var(--paso-largo) var(--curva);
+}
+
+/* La raya de carga de una pantalla que tarda: un tramo que corre de lado a
+ * lado, sin cifra, sin fin y a su compás, el único fuera de los tres pasos.
+ * Con movimiento reducido queda quieto a la izquierda. */
+@keyframes cargando {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+.barra-cargando > * {
+  animation: cargando 1.2s ease-in-out infinite;
+}
+
+/* Movimiento reducido: una regla para todo, como la del foco, para no depender
+ * de cada animación nueva.
+ *
+ * Las transiciones van a cero y no a un instante: con duración, todo elemento
+ * anima el cambio de todas sus propiedades (`transition-property` es `all` de
+ * partida), y lo que cambia de estilo guarda el valor de antes hasta el
+ * fotograma siguiente. Lo recién pintado llegaría así a medias: el título con
+ * la letra heredada y el pie sin la reserva de la navegación de abajo. Lo que
+ * se mide al llegar, como el foco al volver atrás a una altura, mediría esa
+ * pantalla, y luego la página crecería bajo él. Las animaciones sí duran un
+ * instante: avisan al acabar (`animationend`).
+ *
+ * `.theme-transition` va aparte porque su clase gana al `*` por
+ * especificidad, y este bloque va después del suyo para ganar el desempate. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition-duration: 0s !important;
+  }
+}
+
+/* Los manuales, convertidos de Markdown: etiquetas desnudas que el reglaje de
+ * Tailwind deja a cero. Todo bajo `.manual`; aquí y no en el marcado porque
+ * los .md se leen también en el repositorio. */
+/* Al ancho de leer; con el índice al lado, la rejilla de más abajo. */
+.manual { line-height: 1.75; max-width: var(--container-lectura); }
+.manual > * + * { margin-top: 1rem; }
+
+/* Los títulos, también los del manifiesto y la metodología (`.ensayo`). De
+ * estos, solo lo que va sin utilidades (títulos de sección, párrafos
+ * seguidos): esta hoja va fuera de capa y les ganaría. Cada sección abre con
+ * el filete de tinta, y su título va pegado a él y no a lo que lo precede. */
+.manual h1, .ensayo h1 { font-size: var(--text-titulo-2); line-height: var(--text-titulo-2--line-height); font-weight: var(--text-titulo-2--font-weight); }
+@media (width >= 40rem) {
+  .manual h1, .ensayo h1 { font-size: var(--text-titulo-1); line-height: var(--text-titulo-1--line-height); }
+}
+/* La primera frase de cada manual es su entradilla, como la de cualquier
+ * pantalla (`app-encabezado`). */
+.manual > h1 + p { font-size: var(--text-entradilla); line-height: var(--text-entradilla--line-height); color: var(--color-texto-suave); text-align: start; hyphens: manual; }
+.manual h2, .ensayo > h2 { font-size: var(--text-titulo-3); line-height: var(--text-titulo-3--line-height); font-weight: var(--text-titulo-3--font-weight); margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--color-texto); }
+.ensayo > :is(h2, p) + p { margin-top: 1rem; }
+.manual h3 { font-size: var(--text-titulo-4); line-height: var(--text-titulo-4--line-height); font-weight: var(--text-titulo-4--font-weight); margin-top: 1.75rem; }
+
+/* Los manuales escritos con un `hr` antes de cada sección (todos menos el
+ * índice): el filete es el suyo, con el mismo aire, y el título no dibuja
+ * otro. */
+.manual hr { border-top: 1px solid var(--color-texto); margin-top: 2.5rem; }
+.manual hr + h2 { border-top: none; padding-top: 0; margin-top: 1rem; }
+
+/* El índice sacado de los encabezados (manual.component.ts). Hasta 1024 px, el
+ * buscador y el índice son una sección más, antes de la primera, y la abre su
+ * filete de tinta; dentro, el pelo separa el índice del buscador. */
+.manual h2, .manual .indice-manual { scroll-margin-top: 1rem; }
+.manual .indice-manual { border-top: 1px solid var(--color-borde); padding-top: 1rem; }
+@media (width < 64rem) {
+  .manual > .lateral-manual { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--color-texto); }
+}
+.manual .indice-manual ol { list-style: none; padding-left: 0; margin-top: 0.5rem; columns: 2 18rem; column-gap: 2rem; }
+.manual .indice-manual li { margin-top: 0; break-inside: avoid; }
+.manual .indice-manual button { text-align: start; font-size: var(--text-pequeno); line-height: var(--text-pequeno--line-height); padding: 0.375rem 0; text-decoration: underline; text-decoration-color: var(--color-borde-control); text-underline-offset: 4px; }
+.manual .indice-manual button { @variant encima { text-decoration-color: currentColor; } }
+.manual .indice-manual button { @variant dedo { min-height: var(--spacing-diana); } }
+/* Desde 1024 px, buscador e índice en una columna izquierda clavada; el texto
+ * en la otra. Cada pieza es una fila de la segunda columna y la caja ocupa la
+ * primera entera (el componente dice cuántas filas), para clavarse dentro del
+ * manual. La caja acaba sobre la navegación de abajo, que con la letra grande
+ * sigue más allá de 1024 px (`armazon.ts`): debajo de ella, la entrada enfocada
+ * al final del índice quedaría tapada, y desplazar la página no la sacaría. */
+@media (width >= 64rem) {
+  .manual:has(> .lateral-manual) { max-width: none; display: grid; grid-template-columns: 18rem minmax(0, var(--container-lectura)); column-gap: 2.5rem; align-items: start; }
+  .manual:has(> .lateral-manual) > * { grid-column: 2; }
+  .manual > .lateral-manual { @apply bajo-la-barra; grid-column: 1; margin-top: 0;
+    max-height: calc(100dvh - var(--alto-barra-aplicacion, 0px) - var(--alto-barra-publica, 0px) - var(--reserva-abajo, 0px) - 3rem); overflow-y: auto; overscroll-behavior: contain;
+    margin-inline: -0.375rem; padding: 0.375rem; scrollbar-width: thin;
+    /* El aire es para el anillo del foco, que sale hasta 5 px de su caja con
+     * más contraste; sin `scroll-padding`, el navegador arrimaría lo enfocado
+     * al borde y el anillo saldría cortado. */
+    scroll-padding-block: 0.5rem; }
+  .manual .lateral-manual .indice-manual { border-top: none; padding-top: 0; }
+  .manual .lateral-manual .indice-manual ol { columns: auto; border-inline-start: 1px solid var(--color-borde); }
+  .manual .lateral-manual .indice-manual li + li { margin-top: 0.125rem; }
+  .manual .lateral-manual .indice-manual button { display: block; width: 100%; padding: 0.4375rem 0.75rem; margin-inline-start: -1px; text-decoration: none;
+    color: var(--color-texto-suave); border-start-end-radius: var(--radius-control); border-end-end-radius: var(--radius-control); transition: color var(--paso-breve) var(--curva), background-color var(--paso-breve) var(--curva); }
+  .manual .lateral-manual .indice-manual button { @variant encima { color: var(--color-texto); background-color: var(--color-superficie-hundida); } }
+  /* La sección en curso, como la de los índices de los ajustes
+   * (`indice-local`). */
+  .manual .lateral-manual .indice-manual button[aria-current] { color: var(--color-texto); font-weight: 600; background-color: var(--color-superficie-hundida); box-shadow: inset 3px 0 0 var(--color-primario); }
+  .manual .lateral-manual :is(.buscar-manual, .busqueda-manual) { margin-bottom: 1.5rem; }
+  /* La miga y el pie, con el texto y no con la columna del índice. */
+  [data-miga]:has(~ .manual > .lateral-manual), .manual:has(> .lateral-manual) + .pie-manual { margin-inline-start: 20.5rem; }
+}
+/* El buscador y el índice no se justifican: son rótulos en columna estrecha. */
+.manual .lateral-manual :is(p, li) { text-align: start; hyphens: manual; }
+.manual .buscar-manual { margin-bottom: 1rem; }
+.manual .buscar-manual label { display: block; margin-bottom: 0.5rem; }
+/* El botón pasa debajo del campo si no caben juntos, y la tecla sigue dentro
+ * del campo. El campo pide 6rem y no su ancho de fábrica, que con la letra
+ * grande no encogería: «Buscar» se saldría de la página. */
+.manual .buscar-manual div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.manual .buscar-manual input { flex: 1 1 6rem; min-width: 0; min-height: 2.75rem; padding: 0.5rem 0.75rem; font-size: var(--text-pequeno); }
+.manual .buscar-manual button { flex: none; }
+/* La tecla del atajo de buscar, dentro del campo; se oculta sin teclado y al
+ * escribir. */
+.atajo, .tecla { pointer-events: none; border: 1px solid var(--color-borde-control); border-bottom-width: 2px; border-radius: 0.25rem; padding: 0 0.375rem; font-size: var(--text-micro); line-height: 1.25rem; color: var(--color-texto-suave); background: var(--color-superficie); }
+/* En pantalla táctil, ni la tecla ni lo que solo sirve con teclado
+ * (`con-teclado`). Y con los atajos de una tecla apagados (`data-sin-atajos`),
+ * tampoco la tecla. */
+@media (hover: none) { .atajo, .con-teclado { display: none; } }
+input:focus + .atajo, [data-sin-atajos] .atajo { display: none; }
+/* La lista de atajos. En una ventana de menos de 16rem, la tecla va encima de lo
+ * que hace, que al lado se quedaría sin ancho. */
+.atajos-lista { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem 1rem; align-items: baseline; }
+.atajos-lista dt { white-space: nowrap; text-align: end; }
+@container (width < 16rem) {
+  .atajos-lista { grid-template-columns: minmax(0, 1fr); row-gap: 0.25rem; }
+  .atajos-lista dt { text-align: start; }
+  .atajos-lista dd + dt { margin-top: 0.75rem; }
+}
+/* En el manual, la tecla se monta sobre el campo con margen negativo, y el
+ * campo le deja sitio mientras los atajos estén encendidos. */
+.manual .buscar-manual .atajo { flex: none; align-self: center; position: relative; margin-inline: -2.5rem 0.75rem; }
+:root:not([data-sin-atajos]) .manual .buscar-manual input:has(+ .atajo) { padding-inline-end: 2.5rem; }
+.manual .buscar-manual input.con-texto + .atajo { display: none; }
+/* Resultados de la búsqueda en el manual, con un botón a cada sección. */
+.manual .busqueda-manual { margin-bottom: 1rem; border: 1px solid var(--color-aviso-borde); background: var(--color-aviso-fondo); border-radius: var(--radius-tarjeta); padding: 1rem 1.25rem; font-size: var(--text-pequeno); }
+.manual .busqueda-manual p { text-align: start; }
+.manual .busqueda-manual ul { list-style: none; padding-left: 0; margin: 0.5rem 0; }
+.manual .busqueda-manual li { margin-top: 0; }
+/* Sus botones son enlaces de la aplicación (`enlace`), que engordan al pasar,
+ * con el subrayado a la distancia del índice. Una palabra que no cabe en su
+ * renglón, con la letra muy grande y el espaciado, se parte (`anywhere`, que
+ * cuenta en el ancho de un botón ajustado a su texto). */
+.manual .busqueda-manual button { @apply enlace; text-align: start; text-underline-offset: 4px; padding: 0.125rem 0; overflow-wrap: anywhere; }
+.manual .busqueda-manual .quitar { font-weight: 600; }
+.manual .busqueda-manual button { @variant dedo { min-height: var(--spacing-diana); } }
+.manual .busqueda-manual [data-otros-manuales] { margin: 0.5rem 0; }
+/* La vuelta al índice, al pie de cada sección, en renglones de 24 px, la diana
+ * mínima: con la letra pequeña, cada botón mide eso de alto también si se
+ * parten en el teléfono, y no se pisan. */
+.manual .al-indice { text-align: end; margin-top: 1.5rem; font-size: var(--text-pequeno); line-height: 1.5rem; color: var(--color-texto-suave); }
+.manual .al-indice .copiado { color: var(--color-texto); font-weight: 600; }
+/* El botón de copiar con su punto, que no se separa de él; si no caben en un
+ * renglón, el botón se parte dentro y el punto sigue a su último renglón, en su
+ * línea base: por abajo, con el dedo, el alto del botón lo descolgaría. */
+.manual .al-indice .par { display: inline-flex; align-items: last baseline; max-width: 100%; }
+.manual .al-indice button { font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-borde-control); text-underline-offset: 4px; }
+.manual .al-indice button { @variant encima { color: var(--color-texto); text-decoration-color: currentColor; } }
+/* Con el dedo, renglones de 44 px: los dos botones, que heredan el renglón,
+ * miden eso de alto con su texto en medio, y si se parten, no se pisan. Su alto
+ * lo asegura además `min-height`, como el de las demás dianas: el espaciado de
+ * WCAG 1.4.12, que pone el interlineado de todo a 1,5, los dejaría en 21 px. */
+.manual .al-indice { @variant dedo { line-height: var(--spacing-diana); } }
+.manual .al-indice button { min-height: 1.5rem; @variant dedo { min-height: var(--spacing-diana); } }
+
+.manual ul { list-style: disc; padding-left: 1.5rem; }
+.manual ol { list-style: decimal; padding-left: 1.5rem; }
+.manual li + li { margin-top: 0.375rem; }
+/* Y las listas de la metodología, igual, con el aire de sus párrafos. */
+.ensayo > ul { list-style: disc; padding-left: 1.5rem; margin-top: 1rem; }
+.ensayo > ol { list-style: decimal; padding-left: 1.5rem; margin-top: 1rem; }
+.ensayo > :is(ul, ol) > li + li { margin-top: 0.375rem; }
+.ensayo > :is(ul, ol) + p { margin-top: 1rem; }
+
+.manual a { @apply enlace; font-weight: 600; }
+.manual strong { font-weight: 700; color: var(--color-texto); }
+
+/* Lo que se copia tal cual, en la letra del sello y sin casilla, como en el
+ * resto de la aplicación (`sello`). El bloque preformateado (la fórmula del
+ * precio, en el del Propietario), entre dos filetes de pelo y a ras del texto,
+ * como la fórmula de la portada; si no cabe, se desplaza él y no la página. */
+.manual code { font-size: 0.875em; }
+.manual pre { border-block: 1px solid var(--color-borde); padding-block: 1rem; overflow-x: auto; }
+
+/* Cada tabla en su carril (secciones-del-manual.ts), para que se desplace la
+ * tabla y no el manual. Con aire a los lados para el anillo del foco, que sale
+ * hasta 5 px de su caja: en fichas, los enlaces van a ras de la tabla, y el
+ * carril se lo recortaría. El margen lo devuelve: la tabla no se mueve, ni
+ * cambia el ancho que miden sus fichas. */
+.manual .carril-manual { overflow-x: auto; container: carril-manual / inline-size; padding-inline: 0.375rem; margin-inline: -0.375rem; }
+/* Y como los libros de la aplicación (`libro`), con la primera columna a ras del
+ * texto. */
+.manual table { width: 100%; font-size: var(--text-pequeno); line-height: var(--text-pequeno--line-height); @apply libro; }
+.manual th, .manual td { padding: 0.5rem 1rem 0.5rem 0; text-align: left; vertical-align: top; }
+/* La celda de un enlace solo (secciones-del-manual.ts), con el dedo: 16 px
+ * debajo en vez de 8, para que su renglón, con su diana, llegue a 44 sin pisar
+ * la de la fila de al lado. */
+.manual td.solo-enlace { @variant dedo { padding-bottom: 1rem; } }
+.manual :is(th, td):last-child { padding-right: 0; }
+.manual th { padding-block: 0.625rem; vertical-align: bottom; @apply celda-cabecera; }
+.manual thead tr { border-bottom: 1px solid var(--color-texto); }
+.manual tbody tr + tr { border-top: 1px solid var(--color-borde); }
+
+/* Y en fichas cuando su carril no llega a lo que piden, para no desplazarse de
+ * lado con la última columna fuera de la vista. La primera celda encabeza la
+ * ficha y las demás llevan encima el nombre de su columna (`data-rotulo`, que
+ * pone el componente; la tabla lleva sus roles, para que se siga leyendo como
+ * tal). Las de dos y tres columnas, por debajo de 24rem (la más ancha pide 23);
+ * la de los actos y los roles, con seis, por debajo de 36, y cada rol delante de
+ * su «sí» o su «—», en fila, para que un acto no ocupe once renglones. */
+@media screen {
+  @container carril-manual (width < 24rem) {
+    .manual .carril-manual { @apply en-fichas; }
+    .manual .carril-manual :is(tr, td) { display: block; }
+    .manual .carril-manual tr { padding-block: 0.75rem; }
+    .manual .carril-manual td { padding: 0; }
+    .manual .carril-manual td:first-child { font-weight: 600; }
+    .manual .carril-manual td + td { margin-top: 0.375rem; }
+    .manual .carril-manual td + td::before { content: attr(data-rotulo); display: block; }
+  }
+  @container carril-manual (width < 36rem) {
+    .manual .carril-manual:has(th:nth-child(4)) { @apply en-fichas; }
+    .manual .carril-manual:has(th:nth-child(4)) tr {
+      display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; row-gap: 0.25rem;
+      padding-block: 0.75rem;
+    }
+    .manual .carril-manual:has(th:nth-child(4)) td { display: block; padding: 0; margin: 0; }
+    .manual .carril-manual:has(th:nth-child(4)) td:first-child { flex-basis: 100%; font-weight: 600; }
+    .manual .carril-manual:has(th:nth-child(4)) td + td::before { content: attr(data-rotulo) ' '; display: inline; }
+  }
+}
+
+/* Dónde se ve la nota (desplegable.component.ts). Si está plegada, el panel no
+ * se ve, pero su texto sigue en la página. Donde la columna de las secciones
+ * (`@container/notas`) mide 56rem como poco, las dos se ven sin «Por qué»: la
+ * de `margen`, en una columna de 15rem junto a su sección (`con-nota`), a su
+ * altura; la de `pie`, junto a una tabla que necesita el ancho, al pie. Si es
+ * más estrecha (como a 1024 px con el índice al lado, 45,5rem), y la `plegada`
+ * siempre, van tras su «Por qué». Fuera de las capas de Tailwind: el ancho
+ * manda sobre lo plegado y sobre el margen de la nota. */
+.nota-panel[data-plegada] { display: none; }
+@container notas (width >= 56rem) {
+  .con-nota { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 2.5rem; align-items: start; }
+  .con-nota > [data-nota="margen"] { grid-column: 2; grid-row: 1; margin-top: 0; }
+  :is([data-nota="margen"], [data-nota="pie"]) > .desplegable-nota { display: none; }
+  :is([data-nota="margen"], [data-nota="pie"]) > .nota-panel { display: block; margin-top: 0; padding-left: 0; }
+}
+
+/* En papel. Fichas, chapas, filtros, el calendario del comicio, las barras
+ * que miden una proporción (`data-proporcion`), la firma tapada y el punto de
+ * «Ahora» conservan su color, porque son fondos: sin él, una barra saldría
+ * vacía y el punto dejaría un hueco. El ajuste se hereda: la barra lo lleva en
+ * su carril, y el relleno lo toma de él.
+ *
+ * Se quita lo que solo sirve en pantalla: el pie, los botones, lo que lleve
+ * `data-no-imprimir` (también las acciones con forma de enlace) y el
+ * desplegable plegado, que en la hoja nadie abre; la nota de una sección, en
+ * cambio, sale abierta y sin su botón. La barra y la navegación ya llevan
+ * `print:hidden`. Las tablas por tramos salen enteras (`impresion.ts`); el tema
+ * oscuro lo quita `index.html`. Ni filas ni párrafos partidos entre hojas, ni
+ * títulos separados de lo que encabezan.
+ *
+ * Ningún componente que guarde bloques va en línea (`host: { class: 'block' }`):
+ * Chromium no corta las hojas dentro de uno en línea, y lo pasa entero a la
+ * hoja siguiente.
+ *
+ * No se oculta `header`: el de una página que se lee (el del manifiesto) debe
+ * salir. */
+@media print {
+  [data-chapa], [data-ficha], [data-proporcion], [data-tapada], .filtro, app-fases, .ahora > .epigrafe { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  nav:not(.indice-manual), app-pie, .boton, [data-no-imprimir], .manual .al-indice, .manual .busqueda-manual, .manual .buscar-manual { display: none !important; }
+  app-desplegable:not([data-nota]):has(> [aria-expanded="false"]) { display: none !important; }
+  [data-nota] > .desplegable-nota { display: none !important; }
+  [data-nota] > .nota-panel { display: block !important; margin-top: 0; padding-left: 0; }
+  /* La columna de la acción va en su sitio: clavada, cortaría o escalonaría los
+   * filetes de las filas al llegar a ella. */
+  .accion-fija :is(th, td):last-child:not([colspan]) { position: static !important; }
+  .accion-fija :is(th, td):last-child:not([colspan])::before { content: none !important; }
+  /* El método de un documento y las reglas de la sala de publicación, que en
+   * pantalla estrecha se pliegan tras su botón: en la hoja, abiertos. */
+  :is([data-metodo] h2, [data-reglas-titulo]) > button { display: none !important; }
+  :is([data-metodo] h2, [data-reglas-titulo]) > span { display: inline !important; }
+  :is([data-metodo-panel], [data-reglas]) { display: block !important; }
+  /* Las reglas recontadas del libro: las que fallan, a la vista aunque la
+   * hoja sea estrecha; las que se cumplen, contadas en su línea. */
+  [data-regla]:not([data-cumple]) { display: inline-flex !important; }
+  [data-regla][data-cumple] { display: none !important; }
+  /* La hoja no se pulsa: tras un enlace que sale de la aplicación va su
+   * dirección, en la letra del texto, y el enlace, sin subrayar, que en papel
+   * no señala nada. En todo el contenido, no solo en los manuales: la ayuda y
+   * la portada también citan el diseño. Su párrafo va sin justificar: la
+   * dirección no se parte, y al bajar entera estiraría el renglón de antes. */
+  main a[href^="https://"] { text-decoration: none; overflow-wrap: anywhere; }
+  main a[href^="https://"]::after { content: " (" attr(href) ")"; font-weight: 400; }
+  /* Y los de dentro, que en papel no llevan a ninguna parte ni tienen
+   * dirección que escribir: el actor de un acta, que en pantalla acota el
+   * registro, el «sí» del censo o la «sección 8» de un manual son, en la
+   * hoja, un nombre, una palabra y una referencia. */
+  main :is(a, .enlace) { text-decoration: none; }
+  main :is(p, li):has(a[href^="https://"]) { text-align: start; }
+  /* Ni sus flechas, que dicen que llevan a otro sitio: el título de un
+   * acceso de Inicio, que dice qué hay allí y cómo va, se queda, y el
+   * enlace que sale de la aplicación ya lleva su dirección. Ni las notas de
+   * la DEMO, que cuentan lo que se puede hacer en la pantalla. */
+  main .flecha, .nota-demo { display: none !important; }
+  /* Ni el texto de ejemplo de una casilla vacía, que en la hoja se leería
+   * como escrito: sale vacía, para escribir a mano. */
+  ::placeholder { color: transparent !important; }
+  /* El rol de cada cuenta en Permisos, en letra y en el color del texto, todos
+   * iguales: en la hoja ni se despliega ni se bloquea. Sin caja, flecha ni
+   * candado. */
+  [data-rol] :is(select, .pista) { border: none !important; background: none !important; padding: 0 !important; color: var(--color-texto) !important; font-size: var(--text-pequeno) !important; text-align: center !important; }
+  [data-rol] svg { display: none !important; }
+  /* El índice del manual sale sin el buscador, que no se imprime: bajo el
+   * filete de tinta de su sección no va el pelo que en pantalla los separa. */
+  .manual .lateral-manual .indice-manual { border-top: none; padding-top: 0; }
+  /* El cierre de la portada va en la tinta con su propio `.dark`, y la hoja no
+   * imprime su fondo: sus letras claras saldrían en gris sobre blanco. En
+   * papel toma los colores de la página, que es clara. */
+  [data-cierre] {
+    --color-fondo: inherit; --color-texto: inherit; --color-texto-suave: inherit;
+    --color-borde: inherit; --color-borde-control: inherit;
+    color-scheme: light;
+  }
+  .marco-tabla { overflow: visible !important; box-shadow: none !important; }
+  tr { break-inside: avoid; }
+  /* Ni la última fila de una tabla ni el último elemento de una lista, solos
+   * en una hoja: bajan con el de antes. Ni la frase que cierra el olvido de un
+   * rol de confianza en su perfil, que dice por qué no se ejerce: baja con la
+   * lista de lo que hace. */
+  main :is(tbody > tr, li):last-child, [data-sin-olvido] { break-before: avoid; }
+  /* Ni la cita que cierra el manifiesto, que se quedaría sola en la segunda:
+   * va en un bloque con el párrafo que la precede. No basta con evitar el
+   * corte antes de ella: el párrafo no se parte ni se separa de su título, y
+   * entre esos cortes evitados Chromium elige el de la cita antes que bajar el
+   * título. */
+  [data-cierre-del-manifiesto] { break-inside: avoid; }
+  /* Ni un título, el rótulo de un campo o la fila que nombra una casa en
+   * Permisos, al pie de una hoja sin lo que encabezan. */
+  h1, h2, h3, h4, .manual hr, .rotulo-campo, tr[data-casa] { break-after: avoid; }
+  /* Ni una frase en letra de título partida entre dos hojas, ni sola al pie de
+   * una: encabeza lo que sigue, como la entradilla de cada banda de la portada
+   * tras su epígrafe. */
+  [class*="text-titulo"] { break-inside: avoid; break-after: avoid; }
+  /* Ni un renglón solo al pie o a la cabeza de una hoja: cada párrafo, entero.
+   * Chromium deja siempre dos renglones al pie (`orphans`), pero si el párrafo
+   * no llega para dos y dos, como uno de tres, no lo pasa entero: deja el
+   * último solo en la hoja siguiente, y ningún `orphans` ni `widows` lo evita
+   * en todos los largos. Los párrafos son cortos (en papel, ocho renglones como
+   * mucho), y el hueco que dejan al pie, pequeño. También cada elemento de
+   * lista, como cada fase del calendario, que no deja su marca en una hoja y su
+   * nombre en otra; salvo si guarda otra lista o una tabla, que se parten por
+   * sus elementos y sus filas. Y cada pregunta de la ayuda, con su respuesta, y
+   * la fórmula del precio, con sus cifras. */
+  main :is(p, dd, figcaption, li:not(:has(ul, ol, table)), :has(> [data-respuesta]), [data-figura-del-precio]) { break-inside: avoid; }
+  /* Sin el aire de debajo, que es de la pantalla: si lo último cae al final
+   * de la hoja, abriría otra en blanco. Ni el alto mínimo de la ventana. */
+  main { padding-bottom: 0; }
+  app-root { min-height: 0; }
+  /* Nada entra a medias en la hoja: lo que se crea para ella, como las
+   * respuestas de la ayuda, se compondría aún transparente. Con duración cero
+   * y no sin animación, para que al volver a la pantalla no entre otra vez. */
+  .animate-fade-in, .animate-despliegue { animation-duration: 0s !important; }
+  /* Ni a medio cambiar: lo que la hoja pinta de otro modo, como el rol de
+   * Permisos, que pierde su caja, la perdería con la transición de la
+   * pantalla, y la hoja lo tomaría a mitad. */
+  *, ::before, ::after { transition: none !important; }
+}
+
+/* Lo que contesta a una búsqueda. Un `<mark>`, que el lector de pantalla puede
+ * anunciar y los colores forzados pintan con los del sistema. El color del
+ * texto se fija para que el contraste no dependa del fondo. */
+.marca-busqueda {
+  background-color: var(--color-resaltado);
+  color: var(--color-sobre-resaltado);
+  border-radius: 0.2em;
+  padding-inline: 0.1em;
+}
+
+/* La barra de pestañas que desborda: el borde con pestañas ocultas se
+ * desvanece. La máscara va en la fila que se desplaza, no en la barra, para no
+ * desvanecer su fondo ni su raya. Lo marca `BarraPestanasDirective`. */
+[data-desborda="izq"] { mask-image: linear-gradient(to right, transparent, #000 2.5rem); }
+[data-desborda="der"] { mask-image: linear-gradient(to left, transparent, #000 2.5rem); }
+[data-desborda="ambos"] { mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
+/* Lo enfocado y la pestaña en curso se detienen fuera de ese borde; la
+ * directiva lee este margen. */
+[data-desborda] { scroll-padding-inline: 2.5rem; }
+/* Salvo la pestaña enfocada que no cabe entre los dos bordes: la fila no se
+ * desvanece mientras la tiene, o el borde la taparía a medias. */
+[data-desborda][data-ancha] { mask-image: none; }

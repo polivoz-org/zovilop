@@ -1,0 +1,5 @@
+# Saltos de línea LF en cualquier sistema, como pide `.editorconfig`.
+# Con `core.autocrlf=true`, el valor por defecto de Git para Windows, fallarían
+# las comprobaciones que buscan `\n` en el fuente.
+* text=auto eol=lf
+*.png binary

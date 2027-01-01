@@ -1,0 +1,42 @@
+{
+  // Los módulos puros: los de `src/services` salvo la fachada, y los de las
+  // pantallas que las comprobaciones y las unitarias cargan en Node. Node los
+  // carga borrando los tipos, y no admite lo que no se puede borrar (un «enum»,
+  // un «namespace», una propiedad declarada en el constructor), una importación
+  // de tipos sin marcar ni un camino relativo sin su extensión. `npm run tipos`
+  // caza lo primero con `erasableSyntaxOnly`, lo segundo con
+  // `verbatimModuleSyntax` y lo tercero con la resolución de Node (`nodenext`).
+  // Ninguna de las tres ve los decoradores, que son sintaxis de JavaScript: por
+  // eso `compila` carga cada módulo puro, y exige que la lista lleve todo lo
+  // que se carga así.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "files": [
+    "./src/components/comicio-de-ejemplo.ts",
+    "./src/components/manuales.ts",
+    "./src/components/secciones-del-manual.ts",
+    "./src/components/ui/aparato.ts",
+    "./src/components/ui/en-el-repositorio.ts",
+    "./src/components/ui/avisos.ts",
+    "./src/components/ui/direcciones.ts",
+    "./src/components/transparencia/horas-en-utc.ts",
+    "./src/components/transparencia/libro-publicado.ts",
+    "./src/components/transparencia/lista-publicada.ts",
+    "./src/components/transparencia/muestra.ts",
+    "./src/components/transparencia/pestanas.ts",
+    "./src/components/transparencia/referentes-publicados.ts",
+    "./src/components/transparencia/sorteo-publicado.ts",
+    "./src/components/transparencia/registro-publicado.ts",
+    "./src/components/ui/errata.ts",
+    "./src/components/ui/rotulos.ts",
+    "./src/components/ui/signos.ts"
+  ],
+  "include": ["./src/services/*.ts"],
+  "exclude": ["./src/services/*.service.ts"]
+}

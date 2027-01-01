@@ -1,0 +1,51 @@
+{
+  "name": "zovilop",
+  "private": true,
+  "version": "0.0.0",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "license": "0BSD",
+  "description": "En tu organización, cada cual puede firmar una contribución y votar las de los demás, de dos en dos; el consenso sale de esos votos, auditables uno a uno.",
+  "homepage": "https://polivoz.org/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/polivoz-org/zovilop.git",
+    "directory": "zovilop"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "ng serve",
+    "build": "node herramientas/construir.mjs",
+    "preview": "npm run build && node herramientas/estatico.mjs",
+    "tipos": "tsc --noEmit && tsc -p tsconfig.puros.json",
+    "pruebas": "node pruebas/ejecutar.mjs",
+    "unitarias": "node --test --test-reporter=spec \"pruebas/tests/*.test.mjs\"",
+    "rapidas": "npm run unitarias && npm run tipos && node pruebas/ejecutar.mjs --sin-navegador",
+    "documentacion": "node herramientas/documentacion.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "marked": "^18.3.0",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "yaml": "^2.9.1"
+  }
+}

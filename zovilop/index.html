@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- La base, la carpeta de la página. A su lado escribe la compilación un
+       mapa de importación con la huella de cada trozo que llega tras el
+       arranque (`subresourceIntegrity`, en angular.json), y sin ella lo omite
+       sin avisar. Va tras la codificación, que el navegador busca en los
+       primeros 1024 octetos. -->
+  <base href="./">
+  <!-- «viewport-fit=cover»: en los teléfonos con muesca la página llega a los
+       bordes, y cada pieza respeta la zona segura (el `marco`, la navegación
+       inferior y lo flotante, en styles.css). Sin él quedarían franjas con el
+       teléfono tumbado, y la zona segura valdría cero. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- La política de todo lo que no es un guion: imágenes, estilos, tipografías
+       y conexiones, solo del propio origen (más las imágenes incrustadas del
+       icono y de styles.css, y los estilos en línea), y ningún formulario se
+       envía. Los guiones los limita la política que añade la compilación
+       (`security.autoCsp`), y el navegador aplica las dos. Esta no los nombra
+       ni tiene `default-src`, para no limitarlos en desarrollo, donde la otra
+       no existe. Impide, por ejemplo, que una imagen de fuera colada en un
+       manual saque datos de la pestaña. -->
+  <meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Zovilop: DEMO de Polivoz — Diálogo democratizador</title>
+  <meta name="description" content="En tu organización, cada cual puede firmar una contribución y votar las de los demás, de dos en dos; el consenso sale de esos votos, auditables uno a uno.">
+  <!-- Lo que enseña un enlace compartido en un correo, un grupo o una red
+       (Open Graph): el nombre y la misma descripción, que «concordancia» ata a
+       la de arriba, a la del manifiesto web y a la portada, y una tarjeta con
+       la portada, que saca `herramientas/imagenes.mjs`. Quien lee estas
+       etiquetas pide la dirección entera: la de la DEMO publicada
+       (`DEMO_PUBLICADA`, en `direcciones.ts`). `compila` exige que sea esa y
+       que las medidas sean las del fichero. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zovilop">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://polivoz.org/">
+  <meta property="og:title" content="Zovilop: DEMO de Polivoz — Diálogo democratizador">
+  <meta property="og:description" content="En tu organización, cada cual puede firmar una contribución y votar las de los demás, de dos en dos; el consenso sale de esos votos, auditables uno a uno.">
+  <meta property="og:image" content="https://polivoz.org/tarjeta.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La portada de Zovilop: «Descubramos el consenso», con el botón para entrar en la DEMO y dos contribuciones sin firma, frente a frente.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- El icono va incrustado, sin petición extra. Su «Z», aquí y en
+       `public/icono.svg`, es la de la marca (Newsreader negrita) dibujada como
+       trazado: un SVG usado como imagen no carga tipografías, y un texto
+       saldría con la del sistema. Lleva el mismo lienzo y el mismo trazado que
+       el fichero, y `compila` exige que coincidan; aquí, con la esquina
+       redondeada. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230f172a'/%3E%3Cpath fill='%23fdfcf9' d='M346 144L346 157L217 355L193 345L316 345L346 299L358 300L345 380L337 380L316 369L158 369L158 356L286 157L314 168L198 168L166 215L154 213L167 132L174 132L197 144Z'/%3E%3C/svg%3E">
+  <!-- Sigue al tema: lo cambian el guion de más abajo y `preferencias.ts`. -->
+  <meta name="theme-color" content="#f8f6f0">
+  <!-- No hay service worker: las reglas se ejecutan en el navegador, y una
+       copia en caché aplicaría reglas antiguas. Cada carga trae el código
+       vigente; las salas y los manuales aún no abiertos se piden a la red. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- Hasta iOS 18, Safari no pone un SVG en la pantalla de inicio y pide este
+       PNG, que pinta `herramientas/icono.mjs` desde `public/icono.svg`. Bajo
+       el icono va el nombre corto del manifiesto, que cabe. -->
+  <link rel="apple-touch-icon" href="icono-180.png">
+  <meta name="apple-mobile-web-app-title" content="Zovilop">
+  <!-- Sin JavaScript no hay arranque que esperar: el aviso de un arranque
+       fallido, al pie, no sale (lo dice el de `<noscript>`). -->
+  <noscript><style>[data-sin-arranque] { display: none; }</style></noscript>
+  <!-- Estilos y tipografías se compilan con la aplicación (src/styles.css),
+       sin peticiones a terceros. La compilación incluye la huella del guion
+       de abajo en la política de seguridad que genera (`security.autoCsp`, en
+       angular.json): cambiarlo no exige tocar nada más. -->
+  <script>
+    // Preferencias aplicadas antes del primer pintado, para evitar un destello en
+    // claro o con la letra por defecto, como las aplica `preferencias.ts` al
+    // elegirlas. Un guion clásico no puede importar: los valores de
+    // `aparato.ts` van escritos entre las marcas, y los escribe
+    // `npm run documentacion`.
+    //
+    // Las claves llevan el prefijo de la aplicación (`CLAVES_DEL_APARATO`),
+    // porque el almacén es de todo el origen: la que no lo lleva es de otra.
+    //
+    // Todo va en un bloque: en un guion clásico, lo que se declara fuera de
+    // todo bloque con `const` o `let` queda en el ámbito global de la página, a
+    // la vista desde la consola y en conflicto con otro guion que lo declarara.
+    {
+      // aparato:inicio
+      const CLAVES = { tema: 'zovilop.tema', letra: 'zovilop.letra', corrector: 'zovilop.corrector', atajos: 'zovilop.atajos' };
+      const TEMA_GUARDADO = { oscuro: 'dark', claro: 'light' };
+      const APAGADO = 'no';
+      const ESCALAS = { grande: '112.5%', 'muy-grande': '125%' };
+      const COLOR_BARRA = { claro: '#f8f6f0', oscuro: '#020618', escenario: '#020618' };
+      const FUNDIDO_DEL_TEMA_MS = 300;
+      // aparato:fin
+      const guardada = (clave) => { try { return localStorage.getItem(CLAVES[clave]); } catch { return null; } };
+      const raiz = document.documentElement;
+      const sistemaOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+      // El tema elegido se guarda también en `data-tema`: así funciona aunque el
+      // navegador no permita guardar.
+      const elegido = guardada('tema');
+      if (elegido === TEMA_GUARDADO.oscuro || elegido === TEMA_GUARDADO.claro) raiz.dataset.tema = elegido;
+      const ponerTema = () => {
+        const tema = raiz.dataset.tema;
+        const oscuro = tema === TEMA_GUARDADO.oscuro || (tema !== TEMA_GUARDADO.claro && sistemaOscuro.matches);
+        raiz.classList.toggle('dark', oscuro);
+        // La barra del navegador, del color de lo que tiene debajo: el escenario
+        // de la puerta, si está, o la cabecera (`pintarBarraDelNavegador`).
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content',
+          'escenario' in raiz.dataset ? COLOR_BARRA.escenario : oscuro ? COLOR_BARRA.oscuro : COLOR_BARRA.claro);
+      };
+      ponerTema();
+      // Sigue los cambios del sistema con la página abierta, con el mismo
+      // fundido que al elegir el tema en el perfil (`theme-transition`, en
+      // styles.css); sin la clase, cada elemento cambiaría a su ritmo, y el
+      // texto, de golpe. La clase se quita al acabar la transición más larga.
+      let fundido;
+      sistemaOscuro.addEventListener('change', () => {
+        const antes = raiz.classList.contains('dark');
+        raiz.classList.add('theme-transition');
+        ponerTema();
+        if (raiz.classList.contains('dark') === antes) { raiz.classList.remove('theme-transition'); return; }
+        clearTimeout(fundido);
+        fundido = setTimeout(() => raiz.classList.remove('theme-transition'), FUNDIDO_DEL_TEMA_MS);
+      });
+      // Se imprime en claro: los fondos no se imprimen.
+      window.addEventListener('beforeprint', () => raiz.classList.remove('dark'));
+      window.addEventListener('afterprint', ponerTema);
+      // La letra normal no se guarda, y lo que no sea una escala se ignora.
+      const letra = guardada('letra');
+      if (letra !== null && Object.hasOwn(ESCALAS, letra)) raiz.style.fontSize = ESCALAS[letra];
+      if (guardada('corrector') === APAGADO) raiz.setAttribute('spellcheck', 'false');
+      if (guardada('atajos') === APAGADO) raiz.dataset.sinAtajos = '';
+      // En la dirección de la portada se ve ya su cabecera (`data-primera-vista`).
+      if (/^#?\/?$/.test(location.hash)) raiz.dataset.portada = '';
+      // Safari en iOS solo aplica `:active` si la página escucha toques (lo usa
+      // `encima`, en styles.css). Escucha vacía y pasiva: no frena el
+      // desplazamiento.
+      document.addEventListener('touchstart', () => {}, { passive: true });
+      // El aviso de un arranque fallido, al pie del cuerpo: si la aplicación no
+      // lo ha quitado cinco segundos después de cargarse la página, sale. La
+      // carga espera al trozo principal, que entonces ya se ha ejecutado: con
+      // la red lenta, el plazo no empieza mientras el paquete llega.
+      window.addEventListener('load', () => setTimeout(() =>
+        document.querySelector('[data-sin-arranque]')?.setAttribute('data-fallido', ''), 5000));
+    }
+  </script>
+</head>
+<body class="bg-fondo text-texto antialiased selection:bg-seleccion selection:text-texto">
+  <!-- Sin JavaScript no arranca nada: la DEMO no tiene servidor. Se avisa en
+       vez de dejar la página en blanco, y se dice dónde leer de qué trata: el
+       pie, que lo enlaza, no llega a pintarse. La hoja de estilos llega igual,
+       pero sin tema oscuro. Las direcciones, escritas a mano, las compara
+       `compila` con `direcciones.ts`. -->
+  <noscript>
+    <main class="marco py-16">
+      <h1 class="font-serif text-titulo-2 text-balance text-texto">Zovilop necesita JavaScript</h1>
+      <p class="mt-4 max-w-lectura text-entradilla text-texto-suave">Es una DEMO sin servidor: todo ocurre en tu navegador, y sin JavaScript no puede arrancar. Actívalo para esta página y vuelve a cargarla.</p>
+      <p class="mt-4 max-w-lectura text-texto-suave">Qué es y cómo se ve lo cuenta <a class="enlace" href="https://github.com/polivoz-org/zovilop">el README de su repositorio</a>.</p>
+    </main>
+  </noscript>
+  <!-- La compilación pone en línea solo el estilo de lo que hay aquí escrito:
+       sin nada en oscuro, la página se pintaría en claro hasta llegar la hoja. -->
+  <template class="dark"></template>
+  <!-- La cabecera de la portada, que se ve mientras llega la aplicación: con la
+       red de un teléfono, tarda tres segundos. Sus enlaces ya sirven, porque la
+       aplicación arranca en lo que se pulse. La raíz la quita al enseñar la
+       portada, que dice lo mismo en el mismo sitio (`paquete` las compara). No
+       se oye ni toma el foco, que se perderían al quitarla. -->
+  <div data-primera-vista aria-hidden="true">
+    <div class="border-b border-texto">
+      <div class="marco min-h-14 flex flex-wrap items-center gap-x-3 lg:gap-x-5">
+        <span data-logotipo class="font-serif text-titulo-4 text-texto">Zovilop</span>
+        <a href="#/manifiesto" tabindex="-1" class="destino">Manifiesto</a>
+        <a data-salida href="#/login" tabindex="-1" class="boton boton-secundario boton-36 ml-auto my-2.5 dedo:my-1.5">Acceder</a>
+      </div>
+    </div>
+    <div class="@container marco pt-8 sm:pt-14 lg:pt-16 baja:pt-3">
+      <p class="epigrafe">Diálogo democratizador</p>
+      <p class="mt-4 baja:mt-3 font-serif text-portada text-balance text-texto">Descubramos el consenso.</p>
+      <p data-definicion class="mt-5 baja:mt-3 lg:mt-6 max-w-lectura sm:text-entradilla text-texto">En tu organización, cada cual puede firmar una contribución y votar las de los demás, de dos en dos; el consenso sale de esos votos, auditables uno a uno.</p>
+      <div class="mt-6 baja:mt-3 sm:mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <!-- Con el hueco de su flecha, un icono de la aplicación. -->
+        <a href="#/login" tabindex="-1" class="boton boton-primario boton-52">Entrar en la DEMO <span class="w-5"></span></a>
+        <span class="max-w-lectura text-pequeno text-texto-suave">Es una DEMO de Polivoz, con datos ficticios: lo que hagas no sale de tu navegador.</span>
+      </div>
+    </div>
+  </div>
+  <app-root></app-root>
+  <!-- Si la aplicación no arranca (un navegador que no entiende el paquete,
+       el trozo principal que no llega, una excepción al construirla), sale
+       este aviso en vez de una página en blanco. `main.ts` lo quita al
+       arrancar, o lo enseña si el arranque falla; si no llega a ejecutarse, lo
+       enseña el guion de la cabecera a los cinco segundos de la carga, y si
+       tampoco se ejecuta ese, la hoja al minuto (styles.css). Va fuera de
+       `<app-root>`, que Angular vacía al empezar aunque luego falle. Dice
+       también dónde leer de qué trata. -->
+  <div data-sin-arranque class="marco py-16 bg-fondo">
+    <h1 class="font-serif text-titulo-2 text-balance text-texto">Zovilop no ha podido arrancar</h1>
+    <p class="mt-4 max-w-lectura text-entradilla text-texto-suave">Es una DEMO sin servidor: todo ocurre en tu navegador, y este no ha llegado a ponerla en marcha. Vuelve a cargar la página. Si sigue igual, ábrela con la última versión de Chrome, Edge, Firefox o Safari.</p>
+    <p class="mt-4 max-w-lectura text-texto-suave">Qué es y cómo se ve lo cuenta <a class="enlace" href="https://github.com/polivoz-org/zovilop">el README de su repositorio</a>.</p>
+  </div>
+</body>
+</html>

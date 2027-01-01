@@ -1,0 +1,70 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "",
+  "cli": { "analytics": false },
+  "projects": {
+    "app": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "./",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": {
+              "base": "./dist",
+              "browser": "."
+            },
+            "browser": "main.ts",
+            "tsConfig": "tsconfig.json",
+            "styles": ["src/styles.css"],
+            "assets": [
+              { "glob": "*.md", "input": "manuales", "output": "manuales" },
+              { "glob": "**/*", "input": "public" },
+              { "glob": "verificar.mjs", "input": "herramientas", "output": "herramientas" },
+              { "glob": "LICENSE", "input": "node_modules/@fontsource-variable/inter", "output": "licencias/inter" },
+              { "glob": "LICENSE", "input": "node_modules/@fontsource/newsreader", "output": "licencias/newsreader" },
+              { "glob": "LICENSE", "input": "node_modules/@fontsource/ibm-plex-mono", "output": "licencias/ibm-plex-mono" },
+              { "glob": "LICENSE", "input": "node_modules/tailwindcss", "output": "licencias/tailwindcss" }
+            ],
+            "security": {
+              "autoCsp": true
+            }
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all",
+              "subresourceIntegrity": true,
+              "budgets": [
+                { "type": "initial", "maximumWarning": "833kB", "maximumError": "834kB" }
+              ]
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4310
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "app:build:production"
+            },
+            "development": {
+              "buildTarget": "app:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}
